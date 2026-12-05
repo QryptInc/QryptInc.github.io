@@ -8,21 +8,28 @@ chapter = false
 
 # Qrypt Documentation
 
-Our documentation is written by developers for developers. The goal is to make it as easy as possible for developers to use Qrypt to secure applications and infrastructure.
+Qrypt documentation is written by developers for developers. The goal is to make it as easy as possible to use Qrypt to secure applications and infrastructure.
 
-We believe that documentation benefits from sharing and collaborative improvement. Qrypt documentation is available on Github pages and we invite anybody to make changes or to create issues when there is content that needs to be improved.
+The documentation is hosted on GitHub Pages, and anyone is welcome to suggest changes or open an issue in the [GitHub repo](https://github.com/QryptInc/QryptInc.github.io).
 
-## Integrating with Qrypt
+## Products
 
-Below is a list of the products that Qrypt offers with links to their supporting documentation.
+### [Quantum Entropy Appliance (QEA)](qea/)
 
-### [Quantum Entropy Appliance (on-prem)](eaas/appliance/)
-Qrypt's on-prem quantum entropy appliance is a server that is intentended for on-prem deployments. It exposes a REST API that clients can call to retrieve quantum entropy from the QRNG card installed on the server.
+An on-prem server equipped with Qrypt quantum random number generator cards. It exposes a REST API that clients on the same network call to retrieve quantum entropy, with no external network access required.
 
-### [Quantum Entropy as a Service](/eaas/)
+### [Entropy as a Service (EaaS)](eaas/)
 
-Qrypt's Quantum Entropy service measures quantum effects and converts those measurements into pure random numbers. The service leverages multiple Quantum Random Number Generators (QRNGs) developed in collaboration with national and international research labs to ensure the highest quality random.
+Quantum entropy from Qrypt's cloud over a single HTTPS call. The service draws on multiple quantum random number generators (QRNGs) developed with national and international research labs.
+
+### [NVIDIA Quantum Secure Gateway](nvidia/)
+
+A strongSwan IPsec plug-in that adds BLAST and post-quantum key exchanges to IKEv2 on NVIDIA BlueField-3 DPUs.
+
+### [Digital Quantum Key Distribution (DQKD)](dqkd/)
+
+Key distribution between sites over the public internet using the BLAST protocol and an ETSI GS QKD 014 API.
 
 ### [Key Generation](sdk/)
 
-Qrypt SDK includes client library SDKs, cloud-based REST services, command line clients and guidance to help integrate post-quantum security into your applications and services. You can add security features to your applications without being an expert in post-quantum cryptography.
+The BLAST SDK generates identical keys at multiple endpoints, so encryption keys are never distributed. It brings post-quantum security to applications and services without requiring expertise in post-quantum cryptography.

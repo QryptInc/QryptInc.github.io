@@ -1,7 +1,8 @@
 +++
 title = "NVIDIA Quantum Secure Gateway"
 date = 2024-10-22T20:33:59-04:00
-weight = 70
+aliases = ["/sdk/nvidia/"]
+weight = 3
 +++
 
 As the quantum era approaches, the need for cryptographic systems that can withstand the power of quantum computing becomes increasingly urgent. Current key exchange mechanisms like Elliptic Curve Diffie-Hellman (ECDH) are vulnerable to attacks from quantum computers, which can easily break these algorithms. To address this looming threat, it is critical to incorporate post-quantum key exchanges alongside traditional methods like (EC)DH to ensure that the resulting shared keys are secure against quantum-based attacks. RFC 9370 provides a framework for enhancing the Internet Key Exchange (IKEv2) protocol by enabling multiple successive key exchanges, including Post-Quantum Cryptography (PQC) techniques. This allows for the seamless integration of quantum-resistant algorithms with existing cryptographic protocols, ensuring compatibility while significantly strengthening security. The derived IKEv2 keys, fortified with these advanced techniques, are thus designed to be robust against the unprecedented capabilities of quantum computers.
@@ -94,7 +95,7 @@ Both the initiator and responder use these updated keys in the next **IKE_INTERM
 1. **Initial IKE SA Setup**:
    - An IKE SA is established using the standard **IKE_SA_INIT** and **IKE_AUTH** exchanges.
 2. **CREATE_CHILD_SA Exchange**:
-   - The ECDH key exchange negotiated via Transform Type 4 takes place in the **CREATE_CHILD_SA** exchange, as per the IKEv2 specification [[RFC7296](https://datatracker.ietf.org/doc/html/rfc7296)].
+   - The ECDH key exchange negotiated via Transform Type 4 takes place in the **CREATE_CHILD_SA** exchange, as per the IKEv2 specification [[RFC7296](https://datatracker.ietf.org/doc/html/rfc7296)].
    - The initiator proposes additional key exchanges via ADDKE(Additional Key Exchange) Transform Types in the **CREATE_CHILD_SA** payload.
    - If the responder agrees, additional key exchanges occur in a series of **IKE_FOLLOWUP_KE** exchanges.
 3. **IKE_FOLLOWUP_KE Exchanges**:
@@ -242,17 +243,17 @@ To set up east-west overlay encryption, first ensure that the strongSwan is buil
 
 ### **Set up OVS bridges in both hosts**
 
-- Start Open vSwitch. If your operating system is Ubuntu, run the following on both *Arm_1* and *Arm_2*:
+- Start Open vSwitch. On Ubuntu, run the following on both *Arm_1* and *Arm_2*:
 
   ```bash
     service openvswitch-switch start
   ```
 
-- Start OVS IPsec service. Run the following on both *Arm_1* and *Arm_2*:
+- Start OVS IPsec service. Run the following on both *Arm_1* and *Arm_2*:
   ```bash
   systemctl start openvswitch-ipsec.service
   ```
-- Before you can set up OVS bridges in both DPUs, and add the physical function (PF) or its associated representor (PF_REP) to a new bridge, they must be detached from any existing OVS bridge they are associated with.
+- Before setting up OVS bridges in both DPUs, and add the physical function (PF) or its associated representor (PF_REP) to a new bridge, they must be detached from any existing OVS bridge they are associated with.
 
   Detach PF_REP and PF from their current bridge:
 
@@ -262,7 +263,7 @@ To set up east-west overlay encryption, first ensure that the strongSwan is buil
 
   ```
 
-  Note that “ovsbr1” is a sample name given in these instructions; the name on your system could be different.
+  Note that “ovsbr1” is a sample name given in these instructions; the name on the target system could be different.
 
   Next, run the following on both Arm_1 and Arm_2:
 
@@ -273,13 +274,13 @@ To set up east-west overlay encryption, first ensure that the strongSwan is buil
   sudo ovs-vsctl set Open_vSwitch . other_config:hw-offload=true
   ```
 
-  If your operating system is CentOS, run the following on both *Arm_1* and *Arm_2*:
+  On CentOS, run the following on both *Arm_1* and *Arm_2*:
 
   ```bash
   service openvswitch restart
   ```
 
-- Set up IPsec tunnel on the OVS bridge. Three authentication methods are possible. Select your preferred method and follow the steps relevant to it. Note that some authentication methods require you to create certificates (self-signed or certificate authority certificates).
+- Set up IPsec tunnel on the OVS bridge. Three authentication methods are possible. Select a method and follow the steps for it. Note that some authentication methods require creating certificates (self-signed or certificate authority certificates).
 
 ### Authentication Methods
 
@@ -287,7 +288,7 @@ There are three authentication methods:
 
 **Using pre-shared key**
 
-On *Arm_1*, run:
+On *Arm_1*, run:
 
 ```bash
 ovs-vsctl add-port vxlan-br tun -- \
@@ -296,10 +297,10 @@ ovs-vsctl add-port vxlan-br tun -- \
                           options:remote_ip=$ip2 \
                           options:key=100 \
                           options:dst_port=4789 \
-                          options:psk= your pre-shared secret value
+                          options:psk=<pre-shared secret value>
 ```
 
-On *Arm_2*, run:
+On *Arm_2*, run:
 
 ```bash
 sudo ovs-vsctl add-port vxlan-br tun -- \
@@ -308,16 +309,16 @@ sudo ovs-vsctl add-port vxlan-br tun -- \
                           options:remote_ip=$ip1 \
                           options:key=100 \
                           options:dst_port=4789\
-                          options:psk=your pre-shared secret value
+                          options:psk=<pre-shared secret value>
 ```
 
 {{% notice note %}}
-Pre-shared key (PSK) based authentication is easy to set up but less secure compared with other authentication methods. You should use it cautiously in production systems.
+Pre-shared key (PSK) based authentication is easy to set up but less secure compared with other authentication methods. Use it with caution in production systems.
 {{% /notice %}}
 
 **Using self-signed certificates**
 
-Generate self-signed certificate in both *Arm_1*and *Arm_2*. Then copy the certificate of *Arm_1* to *Arm_2* and the certificate of *Arm_2* to *Arm_1*.
+Generate self-signed certificate in both *Arm_1*and *Arm_2*. Then copy the certificate of *Arm_1* to *Arm_2* and the certificate of *Arm_2* to *Arm_1*.
 
 On _Arm_1_, run:
 
@@ -341,13 +342,13 @@ sudo ovs-vsctl set Open_vSwitch . other_config:certificate=/etc/swanctl/x509/hos
   other_config:private_key=/etc/swanctl/private/host_2-privkey.pem
 ```
 
-- Copy the certificate of *Arm_1* to *Arm_2*, and the certificate of *Arm_2* to *Arm_1*.
-- On each machine, move both *host_1-privkey.pem* and *host_2-cert.pem* to */etc/swanctl/x509/* if on Ubuntu, or */etc/strongswan/swanctl/x509/* if on CentOS.
-- On each machine, move the local private key (*host_1-privkey.pem* on *Arm_1* and *host_2-privkey.pem* on *Arm_2*) to */etc/swanctl/private* if on Ubuntu, or */etc/strongswan/swanctl/private* if on CentOS.
+- Copy the certificate of *Arm_1* to *Arm_2*, and the certificate of *Arm_2* to *Arm_1*.
+- On each machine, move both *host_1-privkey.pem* and *host_2-cert.pem* to */etc/swanctl/x509/* if on Ubuntu, or */etc/strongswan/swanctl/x509/* if on CentOS.
+- On each machine, move the local private key (*host_1-privkey.pem* on *Arm_1* and *host_2-privkey.pem* on *Arm_2*) to */etc/swanctl/private* if on Ubuntu, or */etc/strongswan/swanctl/private* if on CentOS.
 
 **Using CA-signed certificate:**
 
-First you need to establish a public key infrastructure (PKI), generate certificate requests, and copy the certificate request of *Arm_1* to *Arm_2* and _Arm_2_ to _Arm_1_ . Sign the certificate requests with the CA key.
+First, establish a public key infrastructure (PKI), generate certificate requests, and copy the certificate request of *Arm_1* to *Arm_2* and _Arm_2_ to _Arm_1_ . Sign the certificate requests with the CA key.
 
 On _Arm_1_, run:
 
@@ -356,10 +357,10 @@ sudo ovs-pki init --force
 cp /var/lib/openvswitch/pki/controllerca/cacert.pem <path_to>/certsworkspace
 cd <path_to>/certsworkspace
 sudo ovs-pki req -u host_1
-sudo ovs-pki sign host1 switch 
+sudo ovs-pki sign host1 switch 
 ```
 
-After running this code, you should have host_1-cert.pem, host_1-privkey.pem, and cacert.pm in the certsworkspace folder.
+After running this code, the certsworkspace folder should contain host_1-cert.pem, host_1-privkey.pem and cacert.pem.
 
 On _Arm_2,_ run:
 
@@ -371,12 +372,12 @@ sudo ovs-pki req -u host_2
 sudo ovs-pki sign host_2 switch
 ```
 
-After running this code, you should have host_2-cert.pem, host_2-privkey.pem, and cacert.pm in the certsworkspace folder.
+After running this code, the certsworkspace folder should contain host_2-cert.pem, host_2-privkey.pem and cacert.pem.
 
-- Copy the certificate of *Arm_1* to *Arm_2* and the certificate of *Arm_2* to *Arm_1*.
-- On each machine, move both *host_1-privkey.pem* and *host_2-cert.pem* to */etc/swanctl/x509/* if on Ubuntu, or */etc/strongswan/swanctl/x509/* if on CentOS.
-- On each machine, move the local private key (*host_1-privkey.pem* if on *Arm_1* and *host_2-privkey.pem* if on *Arm_2*) to */etc/swanctl/private* if on Ubuntu, or */etc/strongswan/swanctl/private* if on CentOS.
-- On each machine, copy *cacert.pem* to the *x509ca* directory under */etc/swanctl/x509ca/* if on Ubuntu, or */etc/strongswan/swanctl/x509ca/* if on CentOS.
+- Copy the certificate of *Arm_1* to *Arm_2* and the certificate of *Arm_2* to *Arm_1*.
+- On each machine, move both *host_1-privkey.pem* and *host_2-cert.pem* to */etc/swanctl/x509/* if on Ubuntu, or */etc/strongswan/swanctl/x509/* if on CentOS.
+- On each machine, move the local private key (*host_1-privkey.pem* if on *Arm_1* and *host_2-privkey.pem* if on *Arm_2*) to */etc/swanctl/private* if on Ubuntu, or */etc/strongswan/swanctl/private* if on CentOS.
+- On each machine, copy *cacert.pem* to the *x509ca* directory under */etc/swanctl/x509ca/* if on Ubuntu, or */etc/strongswan/swanctl/x509ca/* if on CentOS.
 
 Configure IPsec tunnel to use CA-signed certificate:
 
@@ -400,7 +401,7 @@ On _Arm_2_, run:
 
 ## Execute a script
 
-Ensure that the strongSwan has already been built on your system.
+Ensure that strongSwan has already been built on the system.
 
 After OVS is configured, run the following command:
 
@@ -476,7 +477,7 @@ connections {
 secrets {
         ike-tun {
             id = 192.168.50.1
-            secret = YOUR PRE-SHARED SECRET
+            secret = <PRE-SHARED SECRET>
         }
 }
 ```
@@ -488,7 +489,7 @@ secrets {
 ike-BF {
         id-host1 = host1                       // Identifier for Left Arm
         id-host2 = host2                       // Identifier for Right Arm
-        secret = YOUR PRE-SHARED SECRET  // Replace with your actual secret
+        secret = <PRE-SHARED SECRET>  // Replace with the actual secret
     }
 }
 ```
@@ -539,7 +540,7 @@ git checkout BF-6.0.0beta4-qrypt-plugins
 
 ### Edit the plugin conf files
 
-PLease contact us to obtain the JSON web token (JWT) that you'll need to add to the conf files.
+[Contact Qrypt](https://www.qrypt.com/contact/) to obtain the JSON web token (JWT) required in the conf files.
 
 _strongswan/src/libstrongswan/plugins/quantum_entropy/quantum-entropy.conf_:
 
@@ -590,7 +591,7 @@ sudo make install
 
 ### Build Qrypt's BLAST plugin
 
-You should have Qrypt Security libraries, provided directly by Qrypt, along with instructions to build the BLAST IPsec plugin. Please follow the steps outlined in that document to build the plugin.
+Qrypt provides the BLAST SDK libraries directly, along with instructions to build the BLAST IPsec plugin. Follow the steps in that document to build the plugin.
 
 ### Start and stop service
 

@@ -6,50 +6,48 @@ weight = 80
 disableToc = "true"
 +++
 
-**What should I do with my access token?**
+**How should an API key or access token be stored?**
 
-Your access token is the mechanism by which your account will be charged for entropy data, and as such, it should be treated as secure and secret information (much as you would treat a password).
-
----
-
-**I lost or forgot to save my access token. How can I retrieve it?**
-
-To increase security, Qrypt only displays access tokens when they are first generated. If you have lost your token, you can contact Qrypt sales support at support@qrypt.com.
+An API key or access token is how an account is charged for entropy, so it should be treated as secret information, the same as a password. Keep it in an environment variable or a secrets manager and out of source control.
 
 ---
 
-**What happens if my access token expires?**
+**What if an API key or access token is lost?**
 
-After an access token expires, any quantum entropy service requests using that token will return an error code of 401. After an access token expires, any key generation SDK calls using that token will thow a CannotDownload exception. You will need to generate a new token and use it for future quantum entropy requests or key generation SDK calls.
-
----
-
-**What happens if I have exceeded my monthly entropy quota?**
-
-Once the monthly entropy quota has been reached, quantum entropy service requests will return an error code of 403. Once the monthly entropy quota has been reached, key generation SDK calls will thow a CannotDownload exception. Please contact Qrypt sales support at support@qrypt.com.
+For security, Qrypt does not display keys or tokens again after they are issued. Contact Qrypt support at support@qrypt.com for a replacement.
 
 ---
 
-**I need more entropy bytes per month than my current quota provides.**
+**What happens when an access token expires?**
 
-To increase your quota of entropy bytes you can generate per month, contact Qrypt sales support at support@qrypt.com.
-
----
-
-**When does my entropy quota reset?**
-
-Your quota is reset monthly on the day of the month on which you opened the account.
+Entropy requests made with an expired token return an error, and BLAST SDK calls throw a CannotDownload exception. A new token is needed for future requests and SDK calls.
 
 ---
 
-**How is quantum entropy different from rand, urand, grand, and other pseudorandom number generators?**
+**What happens when the monthly entropy quota is reached?**
 
-The generation of random and pseudorandom numbers is too large a topic to be covered thoroughly here, but the concepts are quite simple. There exist quantum behaviors that are completely random and unpredictable according to the laws of physics. By using a device called a homodyne laser interferometer—which can detect such quantum behaviors—Qrypt can generate and provide sequences of truly random data.
+Entropy requests return an error code of 403, and BLAST SDK calls throw a CannotDownload exception. Contact Qrypt support at support@qrypt.com.
+
+---
+
+**How can the monthly entropy quota be increased?**
+
+Contact Qrypt support at support@qrypt.com.
 
 ---
 
-**How can I delete my Qrypt account?**
+**When does the entropy quota reset?**
 
-We do not currently support online cancellation of accounts. Please contact Qrypt Sales Support at support@qrypt.com to delete your account.
+The quota resets monthly, on the day of the month the account was opened.
 
 ---
+
+**How is quantum entropy different from rand, urand, grand and other pseudorandom number generators?**
+
+Pseudorandom number generators produce sequences from a deterministic algorithm and a seed. Certain quantum behaviors are completely random and unpredictable according to the laws of physics. Qrypt measures these behaviors with a homodyne laser interferometer to generate truly random data.
+
+---
+
+**How can a Qrypt account be deleted?**
+
+Online account cancellation is not currently supported. Contact Qrypt support at support@qrypt.com to delete an account.

@@ -8,9 +8,9 @@ disableToc = "true"
 
 ## Using Qrypt's Quantum Entropy in RNG Tools
 
-_rng-tools_ is a utility that allows you to inject entropy from hardware sources, prngs, and http streams into system devices. Qrypt's Quantum Entropy service is a random source option in _rng-tools_, allowing you to inject quantum entropy into system devices such as '/dev/random', '/dev/urandom', and user-defined nodes or files.
+_rng-tools_ is a utility that injects entropy from hardware sources, prngs, and http streams into system devices. Qrypt's Quantum Entropy service is a random source option in _rng-tools_, so quantum entropy can be injected into system devices such as '/dev/random', '/dev/urandom', and user-defined nodes or files.
 
-This service requires an access token. Please {{< externalLink link="https://www.qrypt.com/contact/" text="contact us" >}} to obtain one.
+This integration requires an access token. To request one, {{< externalLink link="https://www.qrypt.com/contact/" text="contact Qrypt" >}}.
 
 More information about _rng-tools_ can be found on the {{< externalLink link="https://github.com/nhorman/rng-tools" text="rng-tools Github" >}} and the {{< externalLink link="https://wiki.archlinux.org/title/Rng-tools" text="rng-tools wiki page" >}}.
 
@@ -76,7 +76,7 @@ Command line options:
 
 _rng-tools_ comes with a 'rngd.service' file for setting up a systemd service. To configure rngd to automatically start the Qrypt source on boot, follow these steps:
 
-Save your Qrypt api token to a system-accessible directory, such as '/etc/rngd/qrypt.token'. Then, edit 'rngd.service' to add Qrypt arguments and options.
+Save the Qrypt API token to a system-accessible directory, such as '/etc/rngd/qrypt.token'. Then, edit 'rngd.service' to add Qrypt arguments and options.
 
 Note that 'sudo' is needed in the subsequent commands because 'rngd' accesses the root folder.
 

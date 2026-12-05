@@ -1,16 +1,16 @@
 +++
-title = "Qrypt SDK Quickstarts"
+title = "BLAST SDK Quickstarts"
 date = 2021-10-18T09:09:06-04:00
 weight = 10
 +++
 
-The Qrypt SDK for C/C++ enables developers to add post-quantum security to their applications and services.
+The BLAST SDK for C/C++ enables developers to add post-quantum security to their applications and services.
 
-Currently we provide Distributed Key Generation.
+Distributed key generation is currently available.
 
 ## Library Compatibility
 
-The latest Qrypt SDK is built using the following compilers.
+The latest BLAST SDK is built using the following compilers.
 
 | Platform | Version | Compiler   | CPU |
 | -------- | ------- | ---------- | --- |

@@ -4,8 +4,8 @@ date = 2021-10-18T09:09:06-04:00
 weight = 30
 +++
 
-Use the Quickstarts to quickly get up and running with the Qrypt SDK.
+The quickstarts are the fastest way to get up and running with the BLAST SDK.
 
-## [Qrpyt SDK Quickstarts](cpp/)
+## [BLAST SDK Quickstarts](cpp/)
 
-The Qrypt SDK for C/C++ enables developers to add post-quantum security to their applications and services.
+The BLAST SDK for C/C++ adds post-quantum security to applications and services.

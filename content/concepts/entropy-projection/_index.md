@@ -118,7 +118,7 @@ To generate (or to sync) 100 of AES-256 keys and 200 of 256-byte OTP keys, the e
 
 **Example 4:**
 
-An entropy quota of 25 MiB allows you to generate (or to sync)
+An entropy quota of 25 MiB allows generating (or syncing)
 
 {{< rawhtml >}}
 

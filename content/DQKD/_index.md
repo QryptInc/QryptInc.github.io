@@ -1,8 +1,8 @@
 +++
 menuTitle = "DQKD"
-title = "Digital Quantum Key Distribution (DQKD)  "
+title = "Digital Quantum Key Distribution (DQKD)"
 date = 2021-12-14T11:01:08-04:00
-weight = 2
+weight = 4
 disableToc = "true"
 +++
 
@@ -15,10 +15,10 @@ Alice wants to generate a symmetric encryption key and store it in the KME at Si
 Traditional QKD systems use isolated fiber-optic or satellite based networks to send the key material between the sites.
 
 Qrypt's DQKD solution uses Qrypt's [BLAST](https://www.qrypt.com/wp-content/uploads/2022/03/Whitepaper-EverlastingSecurity.pdf#page=9) protocol instead. The advantage of this protocol is that it makes it possible to exchange keys between sites securely over the public internet, without having to establish an isolated fiber-optic or satellite network.
-## How it works:
+## How it works
 A DQKD cluster consists of multiple sites, each of which has a KME that is identified by a unique KME ID.
 
-Each site has a server exposes the same API, which is an instance of the [ETSI GS QKD 014](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_qkd014v010101p.pdf) specification.
+Each site has a server that exposes the same API, which is an instance of the [ETSI GS QKD 014](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_qkd014v010101p.pdf) specification.
 
 The cluster is secured using a single certificate trust chain. All endpoints on the cluster enforce mutual TLS, so all clients will need a client cert that is part of the same trust chain to call the endpoints on the respective sites.
 
@@ -31,7 +31,7 @@ The cluster is secured using a single certificate trust chain. All endpoints on 
 
 - The DQKD server uses the BLAST protocol to generate a key and a new random key ID, and stores the key in the local KME
 
-- The key ID and metadata required to re-genrate that key is sent to site B.
+- The key ID and metadata required to re-generate that key is sent to site B.
 
 - The DQKD server at site B receives the metadata and uses it to re-generate the key.
 

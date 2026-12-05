@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="js csstransforms3d">
-  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="Hugo 0.154.5">
@@ -9,25 +9,25 @@
 
     <link rel="icon" href="../images/favicon.png" type="image/png">
 
-    <title>Digital Quantum Key Distribution (DQKD)   :: Qrypt</title>
+    <title>Digital Quantum Key Distribution (DQKD) :: Qrypt</title>
 
     
-    <link href="../css/nucleus.css?1768513648" rel="stylesheet">
-    <link href="../css/fontawesome-all.min.css?1768513648" rel="stylesheet">
-    <link href="../css/hybrid.css?1768513648" rel="stylesheet">
-    <link href="../css/featherlight.min.css?1768513648" rel="stylesheet">
-    <link href="../css/perfect-scrollbar.min.css?1768513648" rel="stylesheet">
-    <link href="../css/auto-complete.css?1768513648" rel="stylesheet">
-    <link href="../css/atom-one-dark-reasonable.css?1768513648" rel="stylesheet">
-    <link href="../css/theme.css?1768513648" rel="stylesheet">
-    <link href="../css/tabs.css?1768513648" rel="stylesheet">
-    <link href="../css/hugo-theme.css?1768513648" rel="stylesheet">
+    <link href="../css/nucleus.css?1796438765" rel="stylesheet">
+    <link href="../css/fontawesome-all.min.css?1796438765" rel="stylesheet">
+    <link href="../css/hybrid.css?1796438765" rel="stylesheet">
+    <link href="../css/featherlight.min.css?1796438765" rel="stylesheet">
+    <link href="../css/perfect-scrollbar.min.css?1796438765" rel="stylesheet">
+    <link href="../css/auto-complete.css?1796438765" rel="stylesheet">
+    <link href="../css/atom-one-dark-reasonable.css?1796438765" rel="stylesheet">
+    <link href="../css/theme.css?1796438765" rel="stylesheet">
+    <link href="../css/tabs.css?1796438765" rel="stylesheet">
+    <link href="../css/hugo-theme.css?1796438765" rel="stylesheet">
     
-    <link href="../css/theme-mine.css?1768513648" rel="stylesheet">
+    <link href="../css/theme-mine.css?1796438765" rel="stylesheet">
     
     
 
-    <script src="../js/jquery-3.3.1.min.js?1768513648"></script>
+    <script src="../js/jquery-3.3.1.min.js?1796438765"></script>
 
     
   </head>
@@ -50,8 +50,23 @@
     <ul class="topics">
                
 <li
+  data-nav-id="/qea/"
+  title="Quantum Entropy Appliance (QEA)"
+  class="dd-item
+        
+        
+        
+        "
+>
+  <a href="../qea/">
+    Quantum Entropy Appliance (QEA) 
+  </a>
+   
+</li>
+           
+<li
   data-nav-id="/eaas/"
-  title="Quantum Entropy"
+  title="Entropy as a Service (EaaS)"
   class="dd-item
         
         
@@ -59,27 +74,11 @@
         "
 >
   <a href="../eaas/">
-    Quantum Entropy 
+    Entropy as a Service (EaaS) 
   </a>
    
   <ul>
           
-            
-<li
-  data-nav-id="/eaas/appliance/"
-  title=""
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../eaas/appliance/">
-    On-Prem Appliance 
-  </a>
-   
-</li>
-    
             
 <li
   data-nav-id="/eaas/rngd/"
@@ -117,8 +116,23 @@
 </li>
            
 <li
+  data-nav-id="/nvidia/"
+  title="NVIDIA Quantum Secure Gateway"
+  class="dd-item
+        
+        
+        
+        "
+>
+  <a href="../nvidia/">
+    NVIDIA Quantum Secure Gateway 
+  </a>
+   
+</li>
+           
+<li
   data-nav-id="/dqkd/"
-  title="Digital Quantum Key Distribution (DQKD)  "
+  title="Digital Quantum Key Distribution (DQKD)"
   class="dd-item
         
         active
@@ -181,7 +195,7 @@
             
 <li
   data-nav-id="/sdk/quickstarts/cpp/"
-  title="Qrypt SDK Quickstarts"
+  title="BLAST SDK Quickstarts"
   class="dd-item
         
         
@@ -189,29 +203,13 @@
         "
 >
   <a href="../sdk/quickstarts/cpp/">
-    Qrypt SDK Quickstarts 
+    BLAST SDK Quickstarts 
   </a>
    
 </li>
      
   </ul>
   
-</li>
-    
-            
-<li
-  data-nav-id="/sdk/nvidia/"
-  title="NVIDIA Quantum Secure Gateway"
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../sdk/nvidia/">
-    NVIDIA Quantum Secure Gateway 
-  </a>
-   
 </li>
     
             
@@ -233,7 +231,7 @@
             
 <li
   data-nav-id="/sdk/api/cpp/"
-  title="Qrypt SDK"
+  title="BLAST SDK"
   class="dd-item
         
         
@@ -241,7 +239,7 @@
         "
 >
   <a href="../sdk/api/cpp/">
-    Qrypt SDK 
+    BLAST SDK 
   </a>
    
 </li>
@@ -422,7 +420,7 @@
           
             <h1>
               
-              Digital Quantum Key Distribution (DQKD)  
+              Digital Quantum Key Distribution (DQKD)
             </h1>
           
 
@@ -435,9 +433,9 @@
 <p>Alice wants to generate a symmetric encryption key and store it in the KME at Site A. She also wants to share that key with Bob and store it in the KME at Site B. It should then be possible to retrieve the key from either site, using the same key id.</p>
 <p>Traditional QKD systems use isolated fiber-optic or satellite based networks to send the key material between the sites.</p>
 <p>Qrypt&rsquo;s DQKD solution uses Qrypt&rsquo;s <a href="https://www.qrypt.com/wp-content/uploads/2022/03/Whitepaper-EverlastingSecurity.pdf#page=9">BLAST</a> protocol instead. The advantage of this protocol is that it makes it possible to exchange keys between sites securely over the public internet, without having to establish an isolated fiber-optic or satellite network.</p>
-<h2 id="how-it-works">How it works:</h2>
+<h2 id="how-it-works">How it works</h2>
 <p>A DQKD cluster consists of multiple sites, each of which has a KME that is identified by a unique KME ID.</p>
-<p>Each site has a server exposes the same API, which is an instance of the <a href="https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_qkd014v010101p.pdf">ETSI GS QKD 014</a> specification.</p>
+<p>Each site has a server that exposes the same API, which is an instance of the <a href="https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_qkd014v010101p.pdf">ETSI GS QKD 014</a> specification.</p>
 <p>The cluster is secured using a single certificate trust chain. All endpoints on the cluster enforce mutual TLS, so all clients will need a client cert that is part of the same trust chain to call the endpoints on the respective sites.</p>
 <h3 id="generating-a-key---example-data-flow">Generating a key - example data flow</h3>
 <ul>
@@ -450,7 +448,7 @@
 <p>The DQKD server uses the BLAST protocol to generate a key and a new random key ID, and stores the key in the local KME</p>
 </li>
 <li>
-<p>The key ID and metadata required to re-genrate that key is sent to site B.</p>
+<p>The key ID and metadata required to re-generate that key is sent to site B.</p>
 </li>
 <li>
 <p>The DQKD server at site B receives the metadata and uses it to re-generate the key.</p>
@@ -529,107 +527,6 @@
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                        
-                        
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -667,6 +564,22 @@
             
         
                     
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
             
         
                     
@@ -682,6 +595,91 @@
                     
                     
 
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
                     
             
         
@@ -836,19 +834,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="../js/clipboard.min.js?1768513648"></script>
-    <script src="../js/perfect-scrollbar.min.js?1768513648"></script>
-    <script src="../js/perfect-scrollbar.jquery.min.js?1768513648"></script>
-    <script src="../js/jquery.sticky.js?1768513648"></script>
-    <script src="../js/featherlight.min.js?1768513648"></script>
-    <script src="../js/highlight.pack.js?1768513648"></script>
+    <script src="../js/clipboard.min.js?1796438765"></script>
+    <script src="../js/perfect-scrollbar.min.js?1796438765"></script>
+    <script src="../js/perfect-scrollbar.jquery.min.js?1796438765"></script>
+    <script src="../js/jquery.sticky.js?1796438765"></script>
+    <script src="../js/featherlight.min.js?1796438765"></script>
+    <script src="../js/highlight.pack.js?1796438765"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="../js/modernizr.custom-3.6.0.js?1768513648"></script>
-    <script src="../js/learn.js?1768513648"></script>
-    <script src="../js/hugo-learn.js?1768513648"></script>
+    <script src="../js/modernizr.custom-3.6.0.js?1796438765"></script>
+    <script src="../js/learn.js?1796438765"></script>
+    <script src="../js/hugo-learn.js?1796438765"></script>
     
         
-            <script src="../mermaid/mermaid.js?1768513648"></script>
+            <script src="../mermaid/mermaid.js?1796438765"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });
