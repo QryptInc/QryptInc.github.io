@@ -82,13 +82,16 @@ Each element decodes to `block_size` raw bytes.
 ### curl
 
 ```bash
-export QRYPT_API_KEY="<qrypt-api-key>"
-
-curl --tlsv1.3 --location 'https://eaas-aws.qrypt.com/api/v1/entropy' \
-  --header 'Content-Type: application/json' \
-  --header "X-API-Key: ${QRYPT_API_KEY}" \
-  --data '{"block_size": 32, "block_count": 5}'
+curl --location 'https://eaas-aws.qrypt.com/api/v1/entropy' \
+--header 'Content-Type: application/json' \
+--header 'X-API-Key: YOUR_API_KEY' \
+--data '{
+    "block_size": 32,
+    "block_count": 5
+}'
 ```
+
+Replace `YOUR_API_KEY` with the key from the Qrypt Portal.
 
 ### Polling loop (bash)
 
@@ -99,7 +102,7 @@ Fetches a batch every 30 seconds and prints a timestamp between calls.
 : "${QRYPT_API_KEY:?Set QRYPT_API_KEY first}"
 
 while true; do
-  curl -s --tlsv1.3 --location 'https://eaas-aws.qrypt.com/api/v1/entropy' \
+  curl -s --location 'https://eaas-aws.qrypt.com/api/v1/entropy' \
     --header 'Content-Type: application/json' \
     --header "X-API-Key: ${QRYPT_API_KEY}" \
     --data '{"block_size": 1024, "block_count": 10}'
