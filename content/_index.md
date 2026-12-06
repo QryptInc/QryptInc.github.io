@@ -29,4 +29,4 @@ A strongSwan IPsec plug-in that adds BLAST and post-quantum key exchanges to IKE
 
 ### [Digital Quantum Key Distribution (DQKD)](dqkd/)
 
-Key distribution between sites over the public internet using the BLAST protocol and an ETSI GS QKD 014 API.
+Quantum-secure keys delivered between sites through the standard ETSI GS QKD 014 API, so firewalls and encryptors that already work with QKD can use it unchanged. It needs no dedicated fiber, has no distance limit, and the key itself never crosses the link.
