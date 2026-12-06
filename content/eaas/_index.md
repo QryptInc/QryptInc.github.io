@@ -159,9 +159,9 @@ Requests are rate limited to 30 per 10 seconds per key. Each call returns at mos
 
 ## Best practice
 
-**Fetch in batches.** One larger request is far more efficient than many small ones. A client that pulls a batch and draws keys from it locally makes far fewer calls than one that requests a single key per call. Set `block_count` to cover a working period, then refill.
+**Fetch in batches.** One large request beats many small ones. Pull a batch sized for a working period, draw keys from it locally, then refill.
 
-**Back off on 429 and 503.** Exponential backoff with jitter works far better than tight retry loops.
+**Back off on 429 and 503.** Use exponential backoff with jitter rather than tight retry loops.
 
 **Keep keys out of code.** Read the key from the environment or a secrets manager, and rotate keys on a schedule.
 

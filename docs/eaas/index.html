@@ -12,23 +12,28 @@
     <title>Entropy as a Service (EaaS) :: Qrypt</title>
 
     
-    <link href="../css/nucleus.css?1796523558" rel="stylesheet">
-    <link href="../css/fontawesome-all.min.css?1796523558" rel="stylesheet">
-    <link href="../css/hybrid.css?1796523558" rel="stylesheet">
-    <link href="../css/featherlight.min.css?1796523558" rel="stylesheet">
-    <link href="../css/perfect-scrollbar.min.css?1796523558" rel="stylesheet">
-    <link href="../css/auto-complete.css?1796523558" rel="stylesheet">
-    <link href="../css/atom-one-dark-reasonable.css?1796523558" rel="stylesheet">
-    <link href="../css/theme.css?1796523558" rel="stylesheet">
-    <link href="../css/tabs.css?1796523558" rel="stylesheet">
-    <link href="../css/hugo-theme.css?1796523558" rel="stylesheet">
+    <link href="../css/nucleus.css?1796525159" rel="stylesheet">
+    <link href="../css/fontawesome-all.min.css?1796525159" rel="stylesheet">
+    <link href="../css/hybrid.css?1796525159" rel="stylesheet">
+    <link href="../css/featherlight.min.css?1796525159" rel="stylesheet">
+    <link href="../css/perfect-scrollbar.min.css?1796525159" rel="stylesheet">
+    <link href="../css/auto-complete.css?1796525159" rel="stylesheet">
+    <link href="../css/atom-one-dark-reasonable.css?1796525159" rel="stylesheet">
+    <link href="../css/theme.css?1796525159" rel="stylesheet">
+    <link href="../css/tabs.css?1796525159" rel="stylesheet">
+    <link href="../css/hugo-theme.css?1796525159" rel="stylesheet">
     
-    <link href="../css/theme-mine.css?1796523558" rel="stylesheet">
+    <link href="../css/theme-mine.css?1796525159" rel="stylesheet">
     
     
 
-    <script src="../js/jquery-3.3.1.min.js?1796523558"></script>
+    <script src="../js/jquery-3.3.1.min.js?1796525159"></script>
 
+    
+    <style>
+      :not(pre) > code + span.copy-to-clipboard { display: none; }
+    </style>
+    
     
   </head>
   
@@ -229,7 +234,7 @@
                 
     </ul>
 
-        
+      
     <section id="footer"><section id="shortcuts">
   <h3></h3>
   <ul>
@@ -528,8 +533,8 @@
 <p>Requests are rate limited to 30 per 10 seconds per key. Each call returns at most 512 blocks.</p>
 <hr>
 <h2 id="best-practice">Best practice</h2>
-<p><strong>Fetch in batches.</strong> One larger request is far more efficient than many small ones. A client that pulls a batch and draws keys from it locally makes far fewer calls than one that requests a single key per call. Set <code>block_count</code> to cover a working period, then refill.</p>
-<p><strong>Back off on 429 and 503.</strong> Exponential backoff with jitter works far better than tight retry loops.</p>
+<p><strong>Fetch in batches.</strong> One large request beats many small ones. Pull a batch sized for a working period, draw keys from it locally, then refill.</p>
+<p><strong>Back off on 429 and 503.</strong> Use exponential backoff with jitter rather than tight retry loops.</p>
 <p><strong>Keep keys out of code.</strong> Read the key from the environment or a secrets manager, and rotate keys on a schedule.</p>
 <p><strong>Hold entropy in memory only.</strong> Raw entropy does not belong in logs or on disk.</p>
 
@@ -774,19 +779,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="../js/clipboard.min.js?1796523558"></script>
-    <script src="../js/perfect-scrollbar.min.js?1796523558"></script>
-    <script src="../js/perfect-scrollbar.jquery.min.js?1796523558"></script>
-    <script src="../js/jquery.sticky.js?1796523558"></script>
-    <script src="../js/featherlight.min.js?1796523558"></script>
-    <script src="../js/highlight.pack.js?1796523558"></script>
+    <script src="../js/clipboard.min.js?1796525159"></script>
+    <script src="../js/perfect-scrollbar.min.js?1796525159"></script>
+    <script src="../js/perfect-scrollbar.jquery.min.js?1796525159"></script>
+    <script src="../js/jquery.sticky.js?1796525159"></script>
+    <script src="../js/featherlight.min.js?1796525159"></script>
+    <script src="../js/highlight.pack.js?1796525159"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="../js/modernizr.custom-3.6.0.js?1796523558"></script>
-    <script src="../js/learn.js?1796523558"></script>
-    <script src="../js/hugo-learn.js?1796523558"></script>
+    <script src="../js/modernizr.custom-3.6.0.js?1796525159"></script>
+    <script src="../js/learn.js?1796525159"></script>
+    <script src="../js/hugo-learn.js?1796525159"></script>
     
         
-            <script src="../mermaid/mermaid.js?1796523558"></script>
+            <script src="../mermaid/mermaid.js?1796525159"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });

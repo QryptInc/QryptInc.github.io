@@ -12,23 +12,28 @@
     <title>Qseed :: Qrypt</title>
 
     
-    <link href="../../css/nucleus.css?1796523558" rel="stylesheet">
-    <link href="../../css/fontawesome-all.min.css?1796523558" rel="stylesheet">
-    <link href="../../css/hybrid.css?1796523558" rel="stylesheet">
-    <link href="../../css/featherlight.min.css?1796523558" rel="stylesheet">
-    <link href="../../css/perfect-scrollbar.min.css?1796523558" rel="stylesheet">
-    <link href="../../css/auto-complete.css?1796523558" rel="stylesheet">
-    <link href="../../css/atom-one-dark-reasonable.css?1796523558" rel="stylesheet">
-    <link href="../../css/theme.css?1796523558" rel="stylesheet">
-    <link href="../../css/tabs.css?1796523558" rel="stylesheet">
-    <link href="../../css/hugo-theme.css?1796523558" rel="stylesheet">
+    <link href="../../css/nucleus.css?1796525159" rel="stylesheet">
+    <link href="../../css/fontawesome-all.min.css?1796525159" rel="stylesheet">
+    <link href="../../css/hybrid.css?1796525159" rel="stylesheet">
+    <link href="../../css/featherlight.min.css?1796525159" rel="stylesheet">
+    <link href="../../css/perfect-scrollbar.min.css?1796525159" rel="stylesheet">
+    <link href="../../css/auto-complete.css?1796525159" rel="stylesheet">
+    <link href="../../css/atom-one-dark-reasonable.css?1796525159" rel="stylesheet">
+    <link href="../../css/theme.css?1796525159" rel="stylesheet">
+    <link href="../../css/tabs.css?1796525159" rel="stylesheet">
+    <link href="../../css/hugo-theme.css?1796525159" rel="stylesheet">
     
-    <link href="../../css/theme-mine.css?1796523558" rel="stylesheet">
+    <link href="../../css/theme-mine.css?1796525159" rel="stylesheet">
     
     
 
-    <script src="../../js/jquery-3.3.1.min.js?1796523558"></script>
+    <script src="../../js/jquery-3.3.1.min.js?1796525159"></script>
 
+    
+    <style>
+      :not(pre) > code + span.copy-to-clipboard { display: none; }
+    </style>
+    
     
   </head>
   
@@ -229,7 +234,7 @@
                 
     </ul>
 
-        
+      
     <section id="footer"><section id="shortcuts">
   <h3></h3>
   <ul>
@@ -324,7 +329,7 @@
 	<p>This page covers the <a href="https://github.com/QryptInc/qseed">Qseed</a> application architecture that downloads quantum entropy from Qrypt&rsquo;s entropy service and injects it into a PKCS#11 compliant HSM (Hardware Security Modules) as seed random.</p>
 <p>This integration requires an access token. To request one, <a href="https://www.qrypt.com/contact/" target="_blank" rel="noopener noreferrer">contact Qrypt</a>.</p>
 <h2 id="technology-value">Technology Value</h2>
-<p>Many of the available HSMs use non-quantum entropy sources. Fortunately, the PKCS#11 Cryptoki interface provides a C_SeedRandom function to inject entropy into a PKCS#11 compliant HSM. Developers can inject Qrypt&rsquo;s quantum entropy into a HSM using the C_SeedRandom function. As a result, HSM keys can be pseudorandomly generated from quantum entropy.</p>
+<p>Many HSMs rely on non-quantum entropy sources. The PKCS#11 C_SeedRandom function lets Qseed add Qrypt quantum entropy to any compliant HSM, so the keys it generates are seeded from quantum entropy.</p>
 <h2 id="overview">Overview</h2>
 <figure><img src="../../eaas/pkcs11/images/inject-seedrandom.png">
 </figure>
@@ -595,19 +600,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="../../js/clipboard.min.js?1796523558"></script>
-    <script src="../../js/perfect-scrollbar.min.js?1796523558"></script>
-    <script src="../../js/perfect-scrollbar.jquery.min.js?1796523558"></script>
-    <script src="../../js/jquery.sticky.js?1796523558"></script>
-    <script src="../../js/featherlight.min.js?1796523558"></script>
-    <script src="../../js/highlight.pack.js?1796523558"></script>
+    <script src="../../js/clipboard.min.js?1796525159"></script>
+    <script src="../../js/perfect-scrollbar.min.js?1796525159"></script>
+    <script src="../../js/perfect-scrollbar.jquery.min.js?1796525159"></script>
+    <script src="../../js/jquery.sticky.js?1796525159"></script>
+    <script src="../../js/featherlight.min.js?1796525159"></script>
+    <script src="../../js/highlight.pack.js?1796525159"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="../../js/modernizr.custom-3.6.0.js?1796523558"></script>
-    <script src="../../js/learn.js?1796523558"></script>
-    <script src="../../js/hugo-learn.js?1796523558"></script>
+    <script src="../../js/modernizr.custom-3.6.0.js?1796525159"></script>
+    <script src="../../js/learn.js?1796525159"></script>
+    <script src="../../js/hugo-learn.js?1796525159"></script>
     
         
-            <script src="../../mermaid/mermaid.js?1796523558"></script>
+            <script src="../../mermaid/mermaid.js?1796525159"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });

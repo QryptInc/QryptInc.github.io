@@ -9,7 +9,7 @@ This integration requires an access token. To request one, {{< externalLink link
 
 ## Technology Value
 
-Many of the available HSMs use non-quantum entropy sources. Fortunately, the PKCS#11 Cryptoki interface provides a C_SeedRandom function to inject entropy into a PKCS#11 compliant HSM. Developers can inject Qrypt's quantum entropy into a HSM using the C_SeedRandom function. As a result, HSM keys can be pseudorandomly generated from quantum entropy.
+Many HSMs rely on non-quantum entropy sources. The PKCS#11 C_SeedRandom function lets Qseed add Qrypt quantum entropy to any compliant HSM, so the keys it generates are seeded from quantum entropy.
 
 ## Overview
 

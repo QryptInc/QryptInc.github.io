@@ -12,7 +12,7 @@ _rng-tools_ is a utility that injects entropy from hardware sources, prngs, and 
 
 This integration requires an access token. To request one, {{< externalLink link="https://www.qrypt.com/contact/" text="contact Qrypt" >}}.
 
-More information about _rng-tools_ can be found on the {{< externalLink link="https://github.com/nhorman/rng-tools" text="rng-tools Github" >}} and the {{< externalLink link="https://wiki.archlinux.org/title/Rng-tools" text="rng-tools wiki page" >}}.
+More information about _rng-tools_ can be found on the {{< externalLink link="https://github.com/nhorman/rng-tools" text="rng-tools GitHub" >}} and the {{< externalLink link="https://wiki.archlinux.org/title/Rng-tools" text="rng-tools wiki page" >}}.
 
 ---
 
@@ -34,7 +34,7 @@ sudo apt install \
     libtool \
     libxml2-dev \
     libssl-dev \
-    libcurl3-dev \
+    libcurl4-openssl-dev \
     libp11-dev \
     librtlsdr-dev \
     libusb-1.0-0-dev \
@@ -59,7 +59,7 @@ which rngd
 
 ## Command Line Usage
 
-The resulting 'rngd' executable can run directly to start either a daemon or a foreground process. By default, 'rngd' will run as a background daemon and attempt to use the 'hwrng', 'errand', 'pkcs11', and 'rtlsdr' random sources.
+The resulting 'rngd' executable can run directly to start either a daemon or a foreground process. By default, 'rngd' will run as a background daemon and attempt to use the 'hwrng', 'rdrand', 'pkcs11', and 'rtlsdr' random sources.
 
 To run 'rngd' using exclusively Qrypt's Quantum Entropy, run the following command. This will run 'rngd' as a foreground process with the Qrypt source enabled and all other entropy sources disabled. 'rngd' will send its random to the /dev/random device.
 

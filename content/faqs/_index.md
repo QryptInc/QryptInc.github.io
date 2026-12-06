@@ -6,48 +6,42 @@ weight = 80
 disableToc = "true"
 +++
 
-**How should an API key or access token be stored?**
+**How can an API key be created?**
 
-An API key or access token is how an account is charged for entropy, so it should be treated as secret information, the same as a password. Keep it in an environment variable or a secrets manager and out of source control.
-
----
-
-**What if an API key or access token is lost?**
-
-For security, Qrypt does not display keys or tokens again after they are issued. Contact Qrypt support at support@qrypt.com for a replacement.
+Sign up for a free account in the [Qrypt Portal](https://portal.qrypt.com/). API keys are created and managed there, with no credit card required.
 
 ---
 
-**What happens when an access token expires?**
+**How should an API key be stored?**
 
-Entropy requests made with an expired token return an error. A new token is needed for future requests.
-
----
-
-**What happens when the monthly entropy quota is reached?**
-
-Entropy requests return an error. Contact Qrypt support at support@qrypt.com.
+Treat an API key like a password. Keep it in an environment variable or a secrets manager, out of source code and logs, and rotate it on a schedule.
 
 ---
 
-**How can the monthly entropy quota be increased?**
+**What if an API key is lost or exposed?**
 
-Contact Qrypt support at support@qrypt.com.
-
----
-
-**When does the entropy quota reset?**
-
-The quota resets monthly, on the day of the month the account was opened.
+Email support@qrypt.com to have it replaced.
 
 ---
 
-**How is quantum entropy different from rand, urand, grand and other pseudorandom number generators?**
+**What happens when the free tier quota is reached?**
 
-Pseudorandom number generators produce sequences from a deterministic algorithm and a seed. Certain quantum behaviors are completely random and unpredictable according to the laws of physics. Qrypt measures these behaviors with a homodyne laser interferometer to generate truly random data.
+Entropy requests return an error until the quota resets.
+
+---
+
+**How can higher limits be arranged?**
+
+Email sales@qrypt.com about plans with higher limits.
+
+---
+
+**How is quantum entropy different from rand, urand and other pseudorandom number generators?**
+
+Pseudorandom number generators produce sequences from a deterministic algorithm and a seed, so the output is only as unpredictable as the seed. Qrypt quantum random number generators measure optical shot noise, a quantum effect that is unpredictable by the laws of physics, to produce truly random data.
 
 ---
 
 **How can a Qrypt account be deleted?**
 
-Online account cancellation is not currently supported. Contact Qrypt support at support@qrypt.com to delete an account.
+To delete an account, email support@qrypt.com.

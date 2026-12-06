@@ -12,23 +12,28 @@
     <title>RNG Tools :: Qrypt</title>
 
     
-    <link href="../../css/nucleus.css?1796523558" rel="stylesheet">
-    <link href="../../css/fontawesome-all.min.css?1796523558" rel="stylesheet">
-    <link href="../../css/hybrid.css?1796523558" rel="stylesheet">
-    <link href="../../css/featherlight.min.css?1796523558" rel="stylesheet">
-    <link href="../../css/perfect-scrollbar.min.css?1796523558" rel="stylesheet">
-    <link href="../../css/auto-complete.css?1796523558" rel="stylesheet">
-    <link href="../../css/atom-one-dark-reasonable.css?1796523558" rel="stylesheet">
-    <link href="../../css/theme.css?1796523558" rel="stylesheet">
-    <link href="../../css/tabs.css?1796523558" rel="stylesheet">
-    <link href="../../css/hugo-theme.css?1796523558" rel="stylesheet">
+    <link href="../../css/nucleus.css?1796525159" rel="stylesheet">
+    <link href="../../css/fontawesome-all.min.css?1796525159" rel="stylesheet">
+    <link href="../../css/hybrid.css?1796525159" rel="stylesheet">
+    <link href="../../css/featherlight.min.css?1796525159" rel="stylesheet">
+    <link href="../../css/perfect-scrollbar.min.css?1796525159" rel="stylesheet">
+    <link href="../../css/auto-complete.css?1796525159" rel="stylesheet">
+    <link href="../../css/atom-one-dark-reasonable.css?1796525159" rel="stylesheet">
+    <link href="../../css/theme.css?1796525159" rel="stylesheet">
+    <link href="../../css/tabs.css?1796525159" rel="stylesheet">
+    <link href="../../css/hugo-theme.css?1796525159" rel="stylesheet">
     
-    <link href="../../css/theme-mine.css?1796523558" rel="stylesheet">
+    <link href="../../css/theme-mine.css?1796525159" rel="stylesheet">
     
     
 
-    <script src="../../js/jquery-3.3.1.min.js?1796523558"></script>
+    <script src="../../js/jquery-3.3.1.min.js?1796525159"></script>
 
+    
+    <style>
+      :not(pre) > code + span.copy-to-clipboard { display: none; }
+    </style>
+    
     
   </head>
   
@@ -229,7 +234,7 @@
                 
     </ul>
 
-        
+      
     <section id="footer"><section id="shortcuts">
   <h3></h3>
   <ul>
@@ -324,7 +329,7 @@
 	<h2 id="using-qrypts-quantum-entropy-in-rng-tools">Using Qrypt&rsquo;s Quantum Entropy in RNG Tools</h2>
 <p><em>rng-tools</em> is a utility that injects entropy from hardware sources, prngs, and http streams into system devices. Qrypt&rsquo;s Quantum Entropy service is a random source option in <em>rng-tools</em>, so quantum entropy can be injected into system devices such as &lsquo;/dev/random&rsquo;, &lsquo;/dev/urandom&rsquo;, and user-defined nodes or files.</p>
 <p>This integration requires an access token. To request one, <a href="https://www.qrypt.com/contact/" target="_blank" rel="noopener noreferrer">contact Qrypt</a>.</p>
-<p>More information about <em>rng-tools</em> can be found on the <a href="https://github.com/nhorman/rng-tools" target="_blank" rel="noopener noreferrer">rng-tools Github</a> and the <a href="https://wiki.archlinux.org/title/Rng-tools" target="_blank" rel="noopener noreferrer">rng-tools wiki page</a>.</p>
+<p>More information about <em>rng-tools</em> can be found on the <a href="https://github.com/nhorman/rng-tools" target="_blank" rel="noopener noreferrer">rng-tools GitHub</a> and the <a href="https://wiki.archlinux.org/title/Rng-tools" target="_blank" rel="noopener noreferrer">rng-tools wiki page</a>.</p>
 <hr>
 <h2 id="installation">Installation</h2>
 <p>To use Qrypt&rsquo;s Quantum Entropy service in <em>rng-tools</em>, <em>rng-tools</em> must be installed and configured.</p>
@@ -336,7 +341,7 @@
 </span></span></span><span style="display:flex;"><span>    libtool <span style="color:#ae81ff">\
 </span></span></span><span style="display:flex;"><span>    libxml2-dev <span style="color:#ae81ff">\
 </span></span></span><span style="display:flex;"><span>    libssl-dev <span style="color:#ae81ff">\
-</span></span></span><span style="display:flex;"><span>    libcurl3-dev <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>    libcurl4-openssl-dev <span style="color:#ae81ff">\
 </span></span></span><span style="display:flex;"><span>    libp11-dev <span style="color:#ae81ff">\
 </span></span></span><span style="display:flex;"><span>    librtlsdr-dev <span style="color:#ae81ff">\
 </span></span></span><span style="display:flex;"><span>    libusb-1.0-0-dev <span style="color:#ae81ff">\
@@ -350,7 +355,7 @@
 </span></span></code></pre></div><p>Verify installation.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>which rngd
 </span></span></code></pre></div><h2 id="command-line-usage">Command Line Usage</h2>
-<p>The resulting &lsquo;rngd&rsquo; executable can run directly to start either a daemon or a foreground process. By default, &lsquo;rngd&rsquo; will run as a background daemon and attempt to use the &lsquo;hwrng&rsquo;, &rsquo;errand&rsquo;, &lsquo;pkcs11&rsquo;, and &lsquo;rtlsdr&rsquo; random sources.</p>
+<p>The resulting &lsquo;rngd&rsquo; executable can run directly to start either a daemon or a foreground process. By default, &lsquo;rngd&rsquo; will run as a background daemon and attempt to use the &lsquo;hwrng&rsquo;, &lsquo;rdrand&rsquo;, &lsquo;pkcs11&rsquo;, and &lsquo;rtlsdr&rsquo; random sources.</p>
 <p>To run &lsquo;rngd&rsquo; using exclusively Qrypt&rsquo;s Quantum Entropy, run the following command. This will run &lsquo;rngd&rsquo; as a foreground process with the Qrypt source enabled and all other entropy sources disabled. &lsquo;rngd&rsquo; will send its random to the /dev/random device.</p>
 <p>Note that &lsquo;sudo&rsquo; is needed in the command because &lsquo;rngd&rsquo; accesses the root folder.</p>
 <pre tabindex="0"><code>sudo rngd -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -n qrypt -O qrypt:tokenfile:&lt;qrypt token path&gt;
@@ -650,19 +655,19 @@ sudo systemctl start rngd
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="../../js/clipboard.min.js?1796523558"></script>
-    <script src="../../js/perfect-scrollbar.min.js?1796523558"></script>
-    <script src="../../js/perfect-scrollbar.jquery.min.js?1796523558"></script>
-    <script src="../../js/jquery.sticky.js?1796523558"></script>
-    <script src="../../js/featherlight.min.js?1796523558"></script>
-    <script src="../../js/highlight.pack.js?1796523558"></script>
+    <script src="../../js/clipboard.min.js?1796525159"></script>
+    <script src="../../js/perfect-scrollbar.min.js?1796525159"></script>
+    <script src="../../js/perfect-scrollbar.jquery.min.js?1796525159"></script>
+    <script src="../../js/jquery.sticky.js?1796525159"></script>
+    <script src="../../js/featherlight.min.js?1796525159"></script>
+    <script src="../../js/highlight.pack.js?1796525159"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="../../js/modernizr.custom-3.6.0.js?1796523558"></script>
-    <script src="../../js/learn.js?1796523558"></script>
-    <script src="../../js/hugo-learn.js?1796523558"></script>
+    <script src="../../js/modernizr.custom-3.6.0.js?1796525159"></script>
+    <script src="../../js/learn.js?1796525159"></script>
+    <script src="../../js/hugo-learn.js?1796525159"></script>
     
         
-            <script src="../../mermaid/mermaid.js?1796523558"></script>
+            <script src="../../mermaid/mermaid.js?1796525159"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });
