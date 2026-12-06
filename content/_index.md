@@ -9,7 +9,7 @@ chapter = false
 
 # Qrypt Documentation
 
-Qrypt documentation is written by developers for developers. The goal is to make it as easy as possible to use Qrypt to secure applications and infrastructure.
+Qrypt delivers quantum entropy and quantum-secure keys to the systems that depend on them, from a single API call to an appliance in the data center. These docs explain how each product works and how to put it to use.
 
 The documentation is hosted on GitHub Pages, and anyone is welcome to suggest changes or open an issue in the [GitHub repo](https://github.com/QryptInc/QryptInc.github.io).
 
