@@ -10,4 +10,4 @@ Questions about Qrypt products, API keys or these docs go to the Qrypt support t
 
 Including the product name and a short description of the issue helps the team respond quickly.
 
-For sales questions or a demo, [contact Qrypt](https://www.qrypt.com/contact/).
+For sales questions or a demo, email [sales@qrypt.com](mailto:sales@qrypt.com).
