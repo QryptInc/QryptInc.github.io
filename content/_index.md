@@ -1,5 +1,6 @@
 +++
 title = "Home"
+aliases = ["/sdk/", "/sdk/overview/", "/sdk/quickstarts/", "/sdk/quickstarts/cpp/", "/sdk/api/", "/sdk/api/cpp/", "/sdk/changelogs/"]
 date = 2021-10-07T14:05:15-04:00
 weight = 5
 disableToc = "true"
@@ -16,11 +17,11 @@ The documentation is hosted on GitHub Pages, and anyone is welcome to suggest ch
 
 ### [Quantum Entropy Appliance (QEA)](qea/)
 
-An on-prem server equipped with Qrypt quantum random number generator cards. It exposes a REST API that clients on the same network call to retrieve quantum entropy, with no external network access required.
+A 1U appliance that brings Qrypt quantum entropy inside the organization's own infrastructure, with no external network access required.
 
 ### [Entropy as a Service (EaaS)](eaas/)
 
-Quantum entropy from Qrypt's cloud over a single HTTPS call. The service draws on multiple quantum random number generators (QRNGs) developed with national and international research labs.
+Quantum randomness on demand from Qrypt's cloud over a single HTTPS call, with a free tier to start.
 
 ### [NVIDIA Quantum Secure Gateway](nvidia/)
 
@@ -29,7 +30,3 @@ A strongSwan IPsec plug-in that adds BLAST and post-quantum key exchanges to IKE
 ### [Digital Quantum Key Distribution (DQKD)](dqkd/)
 
 Key distribution between sites over the public internet using the BLAST protocol and an ETSI GS QKD 014 API.
-
-### [Key Generation](sdk/)
-
-The BLAST SDK generates identical keys at multiple endpoints, so encryption keys are never distributed. It brings post-quantum security to applications and services without requiring expertise in post-quantum cryptography.

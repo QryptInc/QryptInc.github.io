@@ -20,13 +20,13 @@ For security, Qrypt does not display keys or tokens again after they are issued.
 
 **What happens when an access token expires?**
 
-Entropy requests made with an expired token return an error, and BLAST SDK calls throw a CannotDownload exception. A new token is needed for future requests and SDK calls.
+Entropy requests made with an expired token return an error. A new token is needed for future requests.
 
 ---
 
 **What happens when the monthly entropy quota is reached?**
 
-Entropy requests return an error code of 403, and BLAST SDK calls throw a CannotDownload exception. Contact Qrypt support at support@qrypt.com.
+Entropy requests return an error. Contact Qrypt support at support@qrypt.com.
 
 ---
 

@@ -6,9 +6,11 @@ weight = 2
 disableToc = "true"
 +++
 
-Qrypt Entropy as a Service (EaaS) delivers quantum random bytes from Qrypt's cloud over a single HTTPS call. One POST request returns up to 512 blocks of entropy, base64 encoded and ready to seed keys, nonces or a local entropy pool.
+Qrypt Entropy as a Service (EaaS) delivers quantum randomness on demand, at scale, from Qrypt's cloud. The entropy comes from quantum sources at Oak Ridge and Los Alamos national laboratories and is NIST SP 800-90B ESV validated. A single HTTPS call returns entropy ready to seed keys, nonces, DRBGs, HSMs or a host entropy pool, with no appliance required.
 
-API keys are issued by Qrypt. To request one, [contact Qrypt](https://www.qrypt.com/contact/).
+### Get a free account
+
+The free tier is the fastest way to start. [Create a free account](https://portal.qrypt.com/) in the Qrypt Portal to get an API key, with no credit card required.
 
 ### Related tools
 
