@@ -1,6 +1,6 @@
 +++
 title = "Home"
-aliases = ["/sdk/", "/sdk/overview/", "/sdk/quickstarts/", "/sdk/quickstarts/cpp/", "/sdk/api/", "/sdk/api/cpp/", "/sdk/changelogs/"]
+aliases = ["/sdk/", "/sdk/overview/", "/sdk/quickstarts/", "/sdk/quickstarts/cpp/", "/sdk/api/", "/sdk/api/cpp/", "/sdk/changelogs/", "/concepts/", "/concepts/otp/", "/concepts/entropy-projection/", "/concepts/key-generation-architecture/"]
 date = 2021-10-07T14:05:15-04:00
 weight = 5
 disableToc = "true"
@@ -17,16 +17,16 @@ The documentation is hosted on GitHub Pages, and anyone is welcome to suggest ch
 
 ### [Quantum Entropy Appliance (QEA)](qea/)
 
-A 1U appliance that brings Qrypt quantum entropy inside the organization's own infrastructure, with no external network access required.
+A rack-mount appliance that brings Qrypt quantum entropy inside the organization's own data center, with no external network access required.
 
 ### [Entropy as a Service (EaaS)](eaas/)
 
 Quantum randomness on demand from Qrypt's cloud over a single HTTPS call, with a free tier to start.
 
-### [NVIDIA Quantum Secure Gateway](nvidia/)
+### [AI Appliance with NVIDIA BlueField-3](nvidia/)
 
-A strongSwan IPsec plug-in that adds BLAST and post-quantum key exchanges to IKEv2 on NVIDIA BlueField-3 DPUs.
+IPsec on NVIDIA BlueField-3 DPUs, with Qrypt's BLAST key exchange added to IKEv2 alongside the ECDH and ML-KEM exchanges in strongSwan.
 
 ### [Digital Quantum Key Distribution (DQKD)](dqkd/)
 
-Quantum-secure keys delivered between sites through the standard ETSI GS QKD 014 API, so firewalls and encryptors that already work with QKD can use it unchanged. It needs no dedicated fiber, has no distance limit, and the key itself never crosses the link.
+Quantum-secure keys delivered between sites through the standard ETSI GS QKD 014 API, for firewalls and encryptors that already consume keys from a QKD system. It needs no dedicated fiber or trusted relay.

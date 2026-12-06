@@ -12,22 +12,22 @@
     <title>Quantum Entropy Appliance (QEA) :: Qrypt</title>
 
     
-    <link href="../css/nucleus.css?1796578263" rel="stylesheet">
-    <link href="../css/fontawesome-all.min.css?1796578263" rel="stylesheet">
-    <link href="../css/hybrid.css?1796578263" rel="stylesheet">
-    <link href="../css/featherlight.min.css?1796578263" rel="stylesheet">
-    <link href="../css/perfect-scrollbar.min.css?1796578263" rel="stylesheet">
-    <link href="../css/auto-complete.css?1796578263" rel="stylesheet">
-    <link href="../css/atom-one-dark-reasonable.css?1796578263" rel="stylesheet">
-    <link href="../css/theme.css?1796578263" rel="stylesheet">
-    <link href="../css/tabs.css?1796578263" rel="stylesheet">
-    <link href="../css/hugo-theme.css?1796578263" rel="stylesheet">
+    <link href="../css/nucleus.css?1796734023" rel="stylesheet">
+    <link href="../css/fontawesome-all.min.css?1796734023" rel="stylesheet">
+    <link href="../css/hybrid.css?1796734023" rel="stylesheet">
+    <link href="../css/featherlight.min.css?1796734023" rel="stylesheet">
+    <link href="../css/perfect-scrollbar.min.css?1796734023" rel="stylesheet">
+    <link href="../css/auto-complete.css?1796734023" rel="stylesheet">
+    <link href="../css/atom-one-dark-reasonable.css?1796734023" rel="stylesheet">
+    <link href="../css/theme.css?1796734023" rel="stylesheet">
+    <link href="../css/tabs.css?1796734023" rel="stylesheet">
+    <link href="../css/hugo-theme.css?1796734023" rel="stylesheet">
     
-    <link href="../css/theme-mine.css?1796578263" rel="stylesheet">
+    <link href="../css/theme-mine.css?1796734023" rel="stylesheet">
     
     
 
-    <script src="../js/jquery-3.3.1.min.js?1796578263"></script>
+    <script src="../js/jquery-3.3.1.min.js?1796734023"></script>
 
     
     <style>
@@ -122,7 +122,7 @@
            
 <li
   data-nav-id="/nvidia/"
-  title="NVIDIA Quantum Secure Gateway"
+  title="AI Appliance with NVIDIA BlueField-3"
   class="dd-item
         
         
@@ -130,7 +130,7 @@
         "
 >
   <a href="../nvidia/">
-    NVIDIA Quantum Secure Gateway 
+    AI Appliance (NVIDIA BlueField-3) 
   </a>
    
 </li>
@@ -148,73 +148,6 @@
     DQKD 
   </a>
    
-</li>
-           
-<li
-  data-nav-id="/concepts/"
-  title="Concepts"
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../concepts/">
-    Concepts 
-  </a>
-   
-  <ul>
-          
-            
-<li
-  data-nav-id="/concepts/key-generation-architecture/"
-  title="Key Generation Architecture"
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../concepts/key-generation-architecture/">
-    Key Generation Architecture 
-  </a>
-   
-</li>
-    
-            
-<li
-  data-nav-id="/concepts/entropy-projection/"
-  title="Key Entropy Size"
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../concepts/entropy-projection/">
-    Key Entropy Size 
-  </a>
-   
-</li>
-    
-            
-<li
-  data-nav-id="/concepts/otp/"
-  title="One-Time Pad (OTP)"
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../concepts/otp/">
-    One-Time Pad (OTP) 
-  </a>
-   
-</li>
-     
-  </ul>
-  
 </li>
            
 <li
@@ -326,10 +259,10 @@
 
 
 
-	<p>The Quantum Entropy Appliance (QEA) puts Qrypt quantum entropy inside an organization&rsquo;s own data center. The 1U appliance is built around the Qrypt Atlas card, developed with Oak Ridge National Laboratory, and runs without any outside network connection, including on air-gapped networks.</p>
+	<p>The Quantum Entropy Appliance (QEA) puts Qrypt quantum entropy inside an organization&rsquo;s own data center. The rack-mount appliance is built around the Qrypt Atlas card, based on technology licensed from Oak Ridge National Laboratory, and runs without any outside network connection, including on air-gapped networks.</p>
 <hr>
 <h2 id="how-it-works">How it works</h2>
-<p>Four quantum entropy sources are combined with XOR and monitored continuously while the appliance runs. A source that fails its health checks is cut off until its output passes again, and repeated health test failures power the card down. Entropy is validated in operation, not only at the factory.</p>
+<p>Each Atlas card measures quantum noise from two sets of noise sources, takes the difference of their photodiode signals and passes the result through a universal-hash extractor. Output is health tested continuously while the appliance runs, and if a test fails, output is suspended until the source passes again. Entropy is validated in operation, not only at the factory.</p>
 <hr>
 <h2 id="at-a-glance">At a glance</h2>
 <table>
@@ -342,7 +275,7 @@
   <tbody>
       <tr>
           <td>Form factor</td>
-          <td>1U rack-mount appliance. An embedded QRNG module is available for OEM integration</td>
+          <td>Rack-mount, 1U or 2U depending on configuration</td>
       </tr>
       <tr>
           <td>Output</td>
@@ -350,11 +283,11 @@
       </tr>
       <tr>
           <td>Interfaces</td>
-          <td>REST, PKCS#11 and UDP streaming, plus a management console</td>
+          <td>REST API over HTTPS, UDP entropy streaming and HSM seeding over PKCS#11 (Qseed), plus a web management console</td>
       </tr>
       <tr>
           <td>Validation</td>
-          <td>NIST SP 800-90B ESV validated (certificate E246), FIPS 140-3 compliant chassis</td>
+          <td>NIST SP 800-90B ESV validated (certificate E246)</td>
       </tr>
       <tr>
           <td>Deployment</td>
@@ -362,15 +295,16 @@
       </tr>
   </tbody>
 </table>
+<p>Licensing and software updates are delivered as files, so the appliance never needs to reach the internet. An internal time source keeps the appliance clock, and its license, accurate.</p>
 <hr>
 <h2 id="common-uses">Common uses</h2>
 <ul>
-<li>Seeding HSMs and kernel entropy pools</li>
+<li>Seeding HSMs</li>
 <li>Post-quantum key generation</li>
 <li>OT and SCADA environments</li>
 <li>Air-gapped networks and critical infrastructure</li>
 </ul>
-<p>The REST interface uses the same request format as <a href="../eaas/">Entropy as a Service</a>, so applications can move between cloud and on-prem entropy with minimal change.</p>
+<p>The REST API uses the same request and response format as <a href="../eaas/">Entropy as a Service</a>. Only the URL and authentication change, with API keys issued from the appliance&rsquo;s own console.</p>
 <hr>
 <h2 id="get-started">Get started</h2>
 <p>Deployment guides and API documentation are provided with the appliance. To learn more or arrange a demo, <a href="https://www.qrypt.com/contact/">contact Qrypt</a>.</p>
@@ -521,72 +455,6 @@
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -613,19 +481,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="../js/clipboard.min.js?1796578263"></script>
-    <script src="../js/perfect-scrollbar.min.js?1796578263"></script>
-    <script src="../js/perfect-scrollbar.jquery.min.js?1796578263"></script>
-    <script src="../js/jquery.sticky.js?1796578263"></script>
-    <script src="../js/featherlight.min.js?1796578263"></script>
-    <script src="../js/highlight.pack.js?1796578263"></script>
+    <script src="../js/clipboard.min.js?1796734023"></script>
+    <script src="../js/perfect-scrollbar.min.js?1796734023"></script>
+    <script src="../js/perfect-scrollbar.jquery.min.js?1796734023"></script>
+    <script src="../js/jquery.sticky.js?1796734023"></script>
+    <script src="../js/featherlight.min.js?1796734023"></script>
+    <script src="../js/highlight.pack.js?1796734023"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="../js/modernizr.custom-3.6.0.js?1796578263"></script>
-    <script src="../js/learn.js?1796578263"></script>
-    <script src="../js/hugo-learn.js?1796578263"></script>
+    <script src="../js/modernizr.custom-3.6.0.js?1796734023"></script>
+    <script src="../js/learn.js?1796734023"></script>
+    <script src="../js/hugo-learn.js?1796734023"></script>
     
         
-            <script src="../mermaid/mermaid.js?1796578263"></script>
+            <script src="../mermaid/mermaid.js?1796734023"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });

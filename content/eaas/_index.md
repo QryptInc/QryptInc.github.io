@@ -6,7 +6,7 @@ weight = 2
 disableToc = "true"
 +++
 
-Qrypt Entropy as a Service (EaaS) delivers quantum randomness on demand, at scale, from Qrypt's cloud. The entropy comes from quantum sources at Oak Ridge and Los Alamos national laboratories and is NIST SP 800-90B ESV validated. A single HTTPS call returns entropy ready to seed keys, nonces, DRBGs, HSMs or a host entropy pool, with no appliance required.
+Qrypt Entropy as a Service (EaaS) delivers quantum randomness on demand, at scale, from Qrypt's cloud. The entropy comes from Qrypt quantum random number generators built on technology from Oak Ridge and Los Alamos national laboratories, including the Atlas QRNG, which is NIST SP 800-90B ESV validated (certificate E246). A single HTTPS call returns entropy ready to seed keys, nonces, DRBGs, HSMs or a host entropy pool, with no appliance required.
 
 ### Get a free account
 
@@ -16,6 +16,8 @@ The free tier is the fastest way to start. [Create a free account](https://porta
 
 1. [RNG Tools]({{< ref "/eaas/rngd" >}}) injects Qrypt quantum entropy into system devices such as `/dev/random`.
 2. [Qseed]({{< ref "/eaas/pkcs11" >}}) injects Qrypt quantum entropy into PKCS#11 HSMs as seed random.
+
+RNG Tools and Qseed connect to Qrypt's earlier entropy service with a separate access token, not the API key described on this page.
 
 ---
 
@@ -27,7 +29,7 @@ The free tier is the fastest way to start. [Create a free account](https://porta
 | URL | `https://eaas-aws.qrypt.com/api/v1/entropy` |
 | Auth header | `X-API-Key` |
 | Content type | `application/json` |
-| Transport | HTTPS, TLS 1.3 |
+| Transport | HTTPS, TLS 1.2 or 1.3 |
 
 An API key carries the same weight as a password. Keep it in an environment variable or a secrets manager and keep it out of source control.
 
@@ -69,7 +71,8 @@ A successful call returns `200` with a JSON body. Each element of the `entropy` 
   "entropy": [
     "q8Zt3v...base64...",
     "Hk29Lw...base64..."
-  ]
+  ],
+  "extensions": []
 }
 ```
 
@@ -128,7 +131,7 @@ resp = requests.post(
         "X-API-Key": os.environ["QRYPT_API_KEY"],
     },
     json={"block_size": 32, "block_count": 5},
-    timeout=10,
+    timeout=30,
 )
 resp.raise_for_status()
 
@@ -144,8 +147,8 @@ print(f"Received {len(seeds)} seeds of {len(seeds[0])} bytes each")
 | --- | --- | --- |
 | 200 | Entropy returned | Decode and use |
 | 400 | Malformed body or out of range values | Check `block_size` and `block_count` |
-| 403 | API key missing, invalid or revoked | Check the `X-API-Key` header and the key status |
-| 429 | Rate limit reached | Back off and retry |
+| 403 | API key missing, invalid, revoked or not yet active | Check the `X-API-Key` header and the key status. A new key can take up to 90 seconds to activate |
+| 429 | Rate limit or quota reached | Back off and retry, or wait for the quota to reset |
 | 503 | Entropy supply temporarily unavailable | Retry after a short delay |
 | 5xx | Server error | Retry with backoff, then contact Qrypt support |
 
@@ -153,7 +156,7 @@ print(f"Received {len(seeds)} seeds of {len(seeds[0])} bytes each")
 
 ## Limits
 
-Requests are rate limited to 30 per 10 seconds per key. Each call returns at most 512 blocks.
+Rate limits and quotas depend on the plan, and the Usage page in the Qrypt Portal shows the limits for each key. Each call returns at most 512 blocks.
 
 ---
 

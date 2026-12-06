@@ -9,7 +9,7 @@ This integration requires an access token. To request one, {{< externalLink link
 
 ## Technology Value
 
-Many HSMs rely on non-quantum entropy sources. The PKCS#11 C_SeedRandom function lets Qseed add Qrypt quantum entropy to any compliant HSM, so the keys it generates are seeded from quantum entropy.
+Many HSMs rely on non-quantum entropy sources. The PKCS#11 C_SeedRandom function lets Qseed add Qrypt quantum entropy to HSMs that support it, so the keys they generate are seeded from quantum entropy. C_SeedRandom is optional in PKCS#11, so check the HSM vendor's documentation for support.
 
 ## Overview
 
@@ -35,10 +35,6 @@ The Qseed application can only inject entropy into a single partition. To seed m
 **What is the recommended amount of entropy to inject into the HSM?**
 
 The Qseed application injects 48 bytes by default. This is recommended for Thales Network Luna 7 HSMs.
-
-**Why is more entropy downloaded than injected?**
-
-Qrypt's entropy service supports entropy download at the granularity of KiBs. Extra downloaded entropy is discarded by the Qseed application.
 
 **How does Qseed authenticate with the HSM partition using the Security Officer (SO) PIN?**
 

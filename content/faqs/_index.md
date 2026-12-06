@@ -20,13 +20,13 @@ Treat an API key like a password. Keep it in an environment variable or a secret
 
 **What if an API key is lost or exposed?**
 
-Email support@qrypt.com to have it replaced.
+Delete or disable it on the API Keys page in the Qrypt Portal, then create a new one. Keys are shown only once, when they are created.
 
 ---
 
 **What happens when the free tier quota is reached?**
 
-Entropy requests return an error until the quota resets.
+Entropy requests return a 429 error until the quota resets. The Usage page in the Qrypt Portal shows current usage and limits.
 
 ---
 

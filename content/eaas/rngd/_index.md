@@ -61,12 +61,12 @@ which rngd
 
 The resulting 'rngd' executable can run directly to start either a daemon or a foreground process. By default, 'rngd' will run as a background daemon and attempt to use the 'hwrng', 'rdrand', 'pkcs11', and 'rtlsdr' random sources.
 
-To run 'rngd' using exclusively Qrypt's Quantum Entropy, run the following command. This will run 'rngd' as a foreground process with the Qrypt source enabled and all other entropy sources disabled. 'rngd' will send its random to the /dev/random device.
+To run 'rngd' using exclusively Qrypt's Quantum Entropy, save the Qrypt access token to `/etc/qrypt.token`, readable only by root (`sudo chmod 600 /etc/qrypt.token`), then run the following command. This will run 'rngd' as a foreground process with the Qrypt source enabled and all other entropy sources disabled. 'rngd' will send its random to the /dev/random device.
 
 Note that 'sudo' is needed in the command because 'rngd' accesses the root folder.
 
 ```
-sudo rngd -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -n qrypt -O qrypt:tokenfile:<qrypt token path>
+sudo rngd -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -x jitter -x rndr -x darn -n qrypt
 ```
 
 Command line options:
@@ -76,7 +76,7 @@ Command line options:
 
 _rng-tools_ comes with a 'rngd.service' file for setting up a systemd service. To configure rngd to automatically start the Qrypt source on boot, follow these steps:
 
-Save the Qrypt API token to a system-accessible directory, such as '/etc/rngd/qrypt.token'. Then, edit 'rngd.service' to add Qrypt arguments and options.
+Save the Qrypt access token to `/etc/qrypt.token`, readable only by root (`sudo chmod 600 /etc/qrypt.token`). Then, edit 'rngd.service' to add the Qrypt arguments.
 
 Note that 'sudo' is needed in the subsequent commands because 'rngd' accesses the root folder.
 
@@ -88,7 +88,7 @@ ConditionVirtualization=!container
 # The '-f' option is required for the systemd service 'rngd' to work with Type=simple
 [Service]
 Type=simple
-ExecStart=<rngd install path> -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -n qrypt -O qrypt:tokenfile:<qrypt token path>
+ExecStart=<rngd install path> -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -x jitter -x rndr -x darn -n qrypt
 SuccessExitStatus=66
 
 [Install]

@@ -7,13 +7,13 @@ weight = 1
 disableToc = "true"
 +++
 
-The Quantum Entropy Appliance (QEA) puts Qrypt quantum entropy inside an organization's own data center. The 1U appliance is built around the Qrypt Atlas card, developed with Oak Ridge National Laboratory, and runs without any outside network connection, including on air-gapped networks.
+The Quantum Entropy Appliance (QEA) puts Qrypt quantum entropy inside an organization's own data center. The rack-mount appliance is built around the Qrypt Atlas card, based on technology licensed from Oak Ridge National Laboratory, and runs without any outside network connection, including on air-gapped networks.
 
 ---
 
 ## How it works
 
-Four quantum entropy sources are combined with XOR and monitored continuously while the appliance runs. A source that fails its health checks is cut off until its output passes again, and repeated health test failures power the card down. Entropy is validated in operation, not only at the factory.
+Each Atlas card measures quantum noise from two sets of noise sources, takes the difference of their photodiode signals and passes the result through a universal-hash extractor. Output is health tested continuously while the appliance runs, and if a test fails, output is suspended until the source passes again. Entropy is validated in operation, not only at the factory.
 
 ---
 
@@ -21,22 +21,24 @@ Four quantum entropy sources are combined with XOR and monitored continuously wh
 
 | Item | Detail |
 | --- | --- |
-| Form factor | 1U rack-mount appliance. An embedded QRNG module is available for OEM integration |
+| Form factor | Rack-mount, 1U or 2U depending on configuration |
 | Output | 1.575 Gbps of conditioned entropy, 3.5M+ AES-256 keys per second |
-| Interfaces | REST, PKCS#11 and UDP streaming, plus a management console |
-| Validation | NIST SP 800-90B ESV validated (certificate E246), FIPS 140-3 compliant chassis |
+| Interfaces | REST API over HTTPS, UDP entropy streaming and HSM seeding over PKCS#11 (Qseed), plus a web management console |
+| Validation | NIST SP 800-90B ESV validated (certificate E246) |
 | Deployment | In the customer's own data center, with no external network access required |
+
+Licensing and software updates are delivered as files, so the appliance never needs to reach the internet. An internal time source keeps the appliance clock, and its license, accurate.
 
 ---
 
 ## Common uses
 
-- Seeding HSMs and kernel entropy pools
+- Seeding HSMs
 - Post-quantum key generation
 - OT and SCADA environments
 - Air-gapped networks and critical infrastructure
 
-The REST interface uses the same request format as [Entropy as a Service]({{< ref "/eaas" >}}), so applications can move between cloud and on-prem entropy with minimal change.
+The REST API uses the same request and response format as [Entropy as a Service]({{< ref "/eaas" >}}). Only the URL and authentication change, with API keys issued from the appliance's own console.
 
 ---
 

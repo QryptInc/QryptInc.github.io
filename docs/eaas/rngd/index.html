@@ -12,22 +12,22 @@
     <title>RNG Tools :: Qrypt</title>
 
     
-    <link href="../../css/nucleus.css?1796578263" rel="stylesheet">
-    <link href="../../css/fontawesome-all.min.css?1796578263" rel="stylesheet">
-    <link href="../../css/hybrid.css?1796578263" rel="stylesheet">
-    <link href="../../css/featherlight.min.css?1796578263" rel="stylesheet">
-    <link href="../../css/perfect-scrollbar.min.css?1796578263" rel="stylesheet">
-    <link href="../../css/auto-complete.css?1796578263" rel="stylesheet">
-    <link href="../../css/atom-one-dark-reasonable.css?1796578263" rel="stylesheet">
-    <link href="../../css/theme.css?1796578263" rel="stylesheet">
-    <link href="../../css/tabs.css?1796578263" rel="stylesheet">
-    <link href="../../css/hugo-theme.css?1796578263" rel="stylesheet">
+    <link href="../../css/nucleus.css?1796734023" rel="stylesheet">
+    <link href="../../css/fontawesome-all.min.css?1796734023" rel="stylesheet">
+    <link href="../../css/hybrid.css?1796734023" rel="stylesheet">
+    <link href="../../css/featherlight.min.css?1796734023" rel="stylesheet">
+    <link href="../../css/perfect-scrollbar.min.css?1796734023" rel="stylesheet">
+    <link href="../../css/auto-complete.css?1796734023" rel="stylesheet">
+    <link href="../../css/atom-one-dark-reasonable.css?1796734023" rel="stylesheet">
+    <link href="../../css/theme.css?1796734023" rel="stylesheet">
+    <link href="../../css/tabs.css?1796734023" rel="stylesheet">
+    <link href="../../css/hugo-theme.css?1796734023" rel="stylesheet">
     
-    <link href="../../css/theme-mine.css?1796578263" rel="stylesheet">
+    <link href="../../css/theme-mine.css?1796734023" rel="stylesheet">
     
     
 
-    <script src="../../js/jquery-3.3.1.min.js?1796578263"></script>
+    <script src="../../js/jquery-3.3.1.min.js?1796734023"></script>
 
     
     <style>
@@ -122,7 +122,7 @@
            
 <li
   data-nav-id="/nvidia/"
-  title="NVIDIA Quantum Secure Gateway"
+  title="AI Appliance with NVIDIA BlueField-3"
   class="dd-item
         
         
@@ -130,7 +130,7 @@
         "
 >
   <a href="../../nvidia/">
-    NVIDIA Quantum Secure Gateway 
+    AI Appliance (NVIDIA BlueField-3) 
   </a>
    
 </li>
@@ -148,73 +148,6 @@
     DQKD 
   </a>
    
-</li>
-           
-<li
-  data-nav-id="/concepts/"
-  title="Concepts"
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../../concepts/">
-    Concepts 
-  </a>
-   
-  <ul>
-          
-            
-<li
-  data-nav-id="/concepts/key-generation-architecture/"
-  title="Key Generation Architecture"
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../../concepts/key-generation-architecture/">
-    Key Generation Architecture 
-  </a>
-   
-</li>
-    
-            
-<li
-  data-nav-id="/concepts/entropy-projection/"
-  title="Key Entropy Size"
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../../concepts/entropy-projection/">
-    Key Entropy Size 
-  </a>
-   
-</li>
-    
-            
-<li
-  data-nav-id="/concepts/otp/"
-  title="One-Time Pad (OTP)"
-  class="dd-item
-        
-        
-        
-        "
->
-  <a href="../../concepts/otp/">
-    One-Time Pad (OTP) 
-  </a>
-   
-</li>
-     
-  </ul>
-  
 </li>
            
 <li
@@ -356,9 +289,9 @@
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>which rngd
 </span></span></code></pre></div><h2 id="command-line-usage">Command Line Usage</h2>
 <p>The resulting &lsquo;rngd&rsquo; executable can run directly to start either a daemon or a foreground process. By default, &lsquo;rngd&rsquo; will run as a background daemon and attempt to use the &lsquo;hwrng&rsquo;, &lsquo;rdrand&rsquo;, &lsquo;pkcs11&rsquo;, and &lsquo;rtlsdr&rsquo; random sources.</p>
-<p>To run &lsquo;rngd&rsquo; using exclusively Qrypt&rsquo;s Quantum Entropy, run the following command. This will run &lsquo;rngd&rsquo; as a foreground process with the Qrypt source enabled and all other entropy sources disabled. &lsquo;rngd&rsquo; will send its random to the /dev/random device.</p>
+<p>To run &lsquo;rngd&rsquo; using exclusively Qrypt&rsquo;s Quantum Entropy, save the Qrypt access token to <code>/etc/qrypt.token</code>, readable only by root (<code>sudo chmod 600 /etc/qrypt.token</code>), then run the following command. This will run &lsquo;rngd&rsquo; as a foreground process with the Qrypt source enabled and all other entropy sources disabled. &lsquo;rngd&rsquo; will send its random to the /dev/random device.</p>
 <p>Note that &lsquo;sudo&rsquo; is needed in the command because &lsquo;rngd&rsquo; accesses the root folder.</p>
-<pre tabindex="0"><code>sudo rngd -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -n qrypt -O qrypt:tokenfile:&lt;qrypt token path&gt;
+<pre tabindex="0"><code>sudo rngd -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -x jitter -x rndr -x darn -n qrypt
 </code></pre><p>Command line options:
 <table width="100%" cellspacing="0" cellpadding="0">
 	<tr>
@@ -383,12 +316,12 @@
 	</tr>
 	<tr>
 		<td width="134">-O &lt;source&gt;:&lt;key&gt;:&lt;value&gt;</td>
-		<td>Sets a source specific configuration option. For example, '-O qrypt:tokenfile:/etc/rngd/qrypt.token'.</td>
+		<td>Sets a source specific configuration option. For example, '-O qrypt:tokenfile:/path/to/qrypt.token' to read the token from a path other than the default '/etc/qrypt.token'.</td>
 	</tr>
 </table></p>
 <h2 id="service-usage">Service Usage</h2>
 <p><em>rng-tools</em> comes with a &lsquo;rngd.service&rsquo; file for setting up a systemd service. To configure rngd to automatically start the Qrypt source on boot, follow these steps:</p>
-<p>Save the Qrypt API token to a system-accessible directory, such as &lsquo;/etc/rngd/qrypt.token&rsquo;. Then, edit &lsquo;rngd.service&rsquo; to add Qrypt arguments and options.</p>
+<p>Save the Qrypt access token to <code>/etc/qrypt.token</code>, readable only by root (<code>sudo chmod 600 /etc/qrypt.token</code>). Then, edit &lsquo;rngd.service&rsquo; to add the Qrypt arguments.</p>
 <p>Note that &lsquo;sudo&rsquo; is needed in the subsequent commands because &lsquo;rngd&rsquo; accesses the root folder.</p>
 <pre tabindex="0"><code>[Unit]
 Description=Hardware RNG Entropy Gatherer Daemon
@@ -397,7 +330,7 @@ ConditionVirtualization=!container
 # The &#39;-f&#39; option is required for the systemd service &#39;rngd&#39; to work with Type=simple
 [Service]
 Type=simple
-ExecStart=&lt;rngd install path&gt; -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -n qrypt -O qrypt:tokenfile:&lt;qrypt token path&gt;
+ExecStart=&lt;rngd install path&gt; -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -x jitter -x rndr -x darn -n qrypt
 SuccessExitStatus=66
 
 [Install]
@@ -563,72 +496,6 @@ sudo systemctl start rngd
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -655,19 +522,19 @@ sudo systemctl start rngd
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="../../js/clipboard.min.js?1796578263"></script>
-    <script src="../../js/perfect-scrollbar.min.js?1796578263"></script>
-    <script src="../../js/perfect-scrollbar.jquery.min.js?1796578263"></script>
-    <script src="../../js/jquery.sticky.js?1796578263"></script>
-    <script src="../../js/featherlight.min.js?1796578263"></script>
-    <script src="../../js/highlight.pack.js?1796578263"></script>
+    <script src="../../js/clipboard.min.js?1796734023"></script>
+    <script src="../../js/perfect-scrollbar.min.js?1796734023"></script>
+    <script src="../../js/perfect-scrollbar.jquery.min.js?1796734023"></script>
+    <script src="../../js/jquery.sticky.js?1796734023"></script>
+    <script src="../../js/featherlight.min.js?1796734023"></script>
+    <script src="../../js/highlight.pack.js?1796734023"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="../../js/modernizr.custom-3.6.0.js?1796578263"></script>
-    <script src="../../js/learn.js?1796578263"></script>
-    <script src="../../js/hugo-learn.js?1796578263"></script>
+    <script src="../../js/modernizr.custom-3.6.0.js?1796734023"></script>
+    <script src="../../js/learn.js?1796734023"></script>
+    <script src="../../js/hugo-learn.js?1796734023"></script>
     
         
-            <script src="../../mermaid/mermaid.js?1796578263"></script>
+            <script src="../../mermaid/mermaid.js?1796734023"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });
