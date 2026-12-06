@@ -9,7 +9,7 @@ chapter = false
 
 # Qrypt Documentation
 
-Qrypt delivers quantum entropy and quantum-safe key generation to endpoints across the cloud, the data center and the edge. Products that developers build on directly have full API references here, and the rest have an overview, with deployment guides provided by Qrypt.
+Qrypt delivers quantum entropy and quantum-safe key generation to endpoints across the cloud, the data center and the edge. Some products are documented in full here, and others have an overview.
 
 The documentation is hosted on GitHub Pages, and anyone is welcome to suggest changes or open an issue in the [GitHub repo](https://github.com/QryptInc/QryptInc.github.io).
 
