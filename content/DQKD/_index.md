@@ -6,57 +6,46 @@ weight = 4
 disableToc = "true"
 +++
 
-## What is DQKD?
+Qrypt Digital Quantum Key Distribution (DQKD) delivers quantum-secure symmetric keys between sites over ordinary networks, through the standard ETSI GS QKD 014 API. To firewalls, encryptors and applications, it looks exactly like a hardware QKD system. It needs no dedicated fiber or trusted relay, has no distance limit, and the key itself never crosses the link.
 
-Alice is at one location (Site A), and Bob is at a different location (Site B). Each location has its own Key Management Entity (KME) that stores keys and makes them available for use by local clients.
+---
 
-Alice wants to generate a symmetric encryption key and store it in the KME at Site A. She also wants to share that key with Bob and store it in the KME at Site B. It should then be possible to retrieve the key from either site, using the same key id.
-
-Traditional QKD systems use isolated fiber-optic or satellite based networks to send the key material between the sites.
-
-Qrypt's DQKD solution uses Qrypt's [BLAST](https://www.qrypt.com/wp-content/uploads/2022/03/Whitepaper-EverlastingSecurity.pdf#page=9) protocol instead. The advantage of this protocol is that it makes it possible to exchange keys between sites securely over the public internet, without having to establish an isolated fiber-optic or satellite network.
 ## How it works
-A DQKD cluster consists of multiple sites, each of which has a KME that is identified by a unique KME ID.
 
-Each site has a server that exposes the same API, which is an instance of the [ETSI GS QKD 014](https://www.etsi.org/deliver/etsi_gs/QKD/001_099/014/01.01.01_60/gs_qkd014v010101p.pdf) specification.
+Each site runs a Key Management Entity (KME). Encryptors, VPN gateways and applications, known in ETSI 014 as Secure Application Entities (SAEs), request keys from the KME at their own site over mutual TLS.
 
-The cluster is secured using a single certificate trust chain. All endpoints on the cluster enforce mutual TLS, so all clients will need a client cert that is part of the same trust chain to call the endpoints on the respective sites.
+1. An SAE at Site A calls `enc_keys` on its local KME and receives a key and a key ID right away.
+2. The two KMEs share what Site B needs to rebuild the key, over mutual TLS with hybrid post-quantum key exchange. The key itself never crosses the link.
+3. The SAE at Site A passes the key ID to its peer at Site B.
+4. The SAE at Site B calls `dec_keys` with that key ID. Its KME derives the matching key with Qrypt's BLAST protocol and returns it.
 
-### Generating a key - example data flow
-- Alice calls the enc_keys endpoint on Site A to generate a key that she wants to share with Bob:
-```
- curl --cert My_Certs.p12 \
-    "https://dqkd-eastus-1.qrypt.net/api/v1/keys/(Bob's KME ID)/enc_keys"
-```
+Keys are short-lived and single-use, and each one is returned once to the SAE it belongs to. They draw on Qrypt quantum entropy from a NIST SP 800-90B ESV validated source (certificate E246).
 
-- The DQKD server uses the BLAST protocol to generate a key and a new random key ID, and stores the key in the local KME
+![DQKD data flow](images/dqkddiagram.svg)
 
-- The key ID and metadata required to re-generate that key is sent to site B.
+---
 
-- The DQKD server at site B receives the metadata and uses it to re-generate the key.
+## Interface
 
-- The key is then stored and associated with the key ID in site B's KME.
+| Item | Detail |
+| --- | --- |
+| Standard | ETSI GS QKD 014 |
+| Endpoints | `status`, `enc_keys`, `dec_keys` |
+| Authentication | Mutual TLS. Each SAE presents a certificate from the customer's own CA and is registered to its local KME |
+| Key format | Base64 key material with a key ID, as defined by ETSI GS QKD 014 |
 
-- Alice receives the key material along with the key ID in the response to her original request:
+Any firewall, encryptor or application that already consumes keys from an ETSI 014 KME can use DQKD without changes on the client side.
 
-```
-{"keys": [{"key": "KEY_MATERIAL","key_ID": "SOME_KEY_ID"}]}
-```
+---
 
-- Alice sends Bob the key ID.
+## Deployment
 
-- Bob calls the dec_keys endpoint on the DQKD server at site B to get a copy of the key:
-```
- curl --cert My_Cert.p12 \
-    "https://dqkd-westus-1.qrypt.net/api/v1/keys/(Alice's KME ID)/dec_keys" \
-    -H "Content-Type: application/json" \
-    -d '{"key_IDs": [{"key_ID": "SOME_KEY_ID"}]}'
-```
-- Bob receives the key material in the response:
-```
-{"keys": [{"key": "KEY_MATERIAL", "key_ID": "SOME_KEY_ID"}]} 
-```
+DQKD is software. A KME runs as a virtual machine or container, on-prem or in the cloud, or on a Qrypt Quantum Entropy Appliance or AI Appliance. A deployment starts with two sites, one KME at each, connected over any TCP/IP path.
 
+DQKD works alongside an existing hardware QKD network to extend its reach, or on its own to deliver quantum-secure keys without any QKD hardware.
 
-### Data flow - Illustrated
-![FullPage](images/dqkddiagram.svg)
+---
+
+## Get started
+
+Qrypt provides deployment guides to customers. To learn more or arrange a demo, [contact Qrypt](https://www.qrypt.com/contact/).
