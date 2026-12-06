@@ -30,6 +30,9 @@ Install _rng-tools_ dependencies. Additional packages may be required, depending
 
 ```bash
 sudo apt install \
+    autoconf \
+    automake \
+    pkg-config \
     make \
     libtool \
     libxml2-dev \
@@ -63,7 +66,7 @@ The resulting 'rngd' executable can run directly to start either a daemon or a f
 
 To run 'rngd' using exclusively Qrypt's Quantum Entropy, save the Qrypt access token to `/etc/qrypt.token`, readable only by root (`sudo chmod 600 /etc/qrypt.token`), then run the following command. This will run 'rngd' as a foreground process with the Qrypt source enabled and all other entropy sources disabled. 'rngd' will send its random to the /dev/random device.
 
-Note that 'sudo' is needed in the command because 'rngd' accesses the root folder.
+Note that 'sudo' is needed because adding entropy to the kernel pool requires root privileges.
 
 ```
 sudo rngd -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -x jitter -x rndr -x darn -n qrypt
@@ -78,7 +81,7 @@ _rng-tools_ comes with a 'rngd.service' file for setting up a systemd service. T
 
 Save the Qrypt access token to `/etc/qrypt.token`, readable only by root (`sudo chmod 600 /etc/qrypt.token`). Then, edit 'rngd.service' to add the Qrypt arguments.
 
-Note that 'sudo' is needed in the subsequent commands because 'rngd' accesses the root folder.
+Note that 'sudo' is needed in the following commands because they change system services and the token file is readable only by root.
 
 ```
 [Unit]
@@ -89,7 +92,6 @@ ConditionVirtualization=!container
 [Service]
 Type=simple
 ExecStart=<rngd install path> -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -x jitter -x rndr -x darn -n qrypt
-SuccessExitStatus=66
 
 [Install]
 WantedBy=multi-user.target

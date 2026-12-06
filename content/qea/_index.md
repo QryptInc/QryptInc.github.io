@@ -27,7 +27,7 @@ Each Atlas card measures quantum noise from two sets of noise sources, takes the
 | Validation | NIST SP 800-90B ESV validated (certificate E246) |
 | Deployment | In the customer's own data center, with no external network access required |
 
-Licensing and software updates are delivered as files, so the appliance never needs to reach the internet. An internal time source keeps the appliance clock, and its license, accurate.
+Licensing and software updates are delivered as files, so the appliance never needs to reach the internet. License expiry is checked against the appliance clock, so the appliance should use a time source on the customer's network.
 
 ---
 
@@ -38,7 +38,7 @@ Licensing and software updates are delivered as files, so the appliance never ne
 - OT and SCADA environments
 - Air-gapped networks and critical infrastructure
 
-The REST API uses the same request and response format as [Entropy as a Service]({{< ref "/eaas" >}}). Only the URL and authentication change, with API keys issued from the appliance's own console.
+The REST API uses the same request and response format as [Entropy as a Service]({{< ref "/eaas" >}}). Only the URL and authentication change, with API keys issued from the appliance's own console, and the appliance requires `block_count` on every request.
 
 ---
 

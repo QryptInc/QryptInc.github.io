@@ -12,22 +12,22 @@
     <title>Digital Quantum Key Distribution (DQKD) :: Qrypt</title>
 
     
-    <link href="../css/nucleus.css?1796734023" rel="stylesheet">
-    <link href="../css/fontawesome-all.min.css?1796734023" rel="stylesheet">
-    <link href="../css/hybrid.css?1796734023" rel="stylesheet">
-    <link href="../css/featherlight.min.css?1796734023" rel="stylesheet">
-    <link href="../css/perfect-scrollbar.min.css?1796734023" rel="stylesheet">
-    <link href="../css/auto-complete.css?1796734023" rel="stylesheet">
-    <link href="../css/atom-one-dark-reasonable.css?1796734023" rel="stylesheet">
-    <link href="../css/theme.css?1796734023" rel="stylesheet">
-    <link href="../css/tabs.css?1796734023" rel="stylesheet">
-    <link href="../css/hugo-theme.css?1796734023" rel="stylesheet">
+    <link href="../css/nucleus.css?1796930768" rel="stylesheet">
+    <link href="../css/fontawesome-all.min.css?1796930768" rel="stylesheet">
+    <link href="../css/hybrid.css?1796930768" rel="stylesheet">
+    <link href="../css/featherlight.min.css?1796930768" rel="stylesheet">
+    <link href="../css/perfect-scrollbar.min.css?1796930768" rel="stylesheet">
+    <link href="../css/auto-complete.css?1796930768" rel="stylesheet">
+    <link href="../css/atom-one-dark-reasonable.css?1796930768" rel="stylesheet">
+    <link href="../css/theme.css?1796930768" rel="stylesheet">
+    <link href="../css/tabs.css?1796930768" rel="stylesheet">
+    <link href="../css/hugo-theme.css?1796930768" rel="stylesheet">
     
-    <link href="../css/theme-mine.css?1796734023" rel="stylesheet">
+    <link href="../css/theme-mine.css?1796930768" rel="stylesheet">
     
     
 
-    <script src="../js/jquery-3.3.1.min.js?1796734023"></script>
+    <script src="../js/jquery-3.3.1.min.js?1796930768"></script>
 
     
     <style>
@@ -259,7 +259,7 @@
 
 
 
-	<p>Qrypt Digital Quantum Key Distribution (DQKD) delivers quantum-secure symmetric keys between sites over ordinary IP connections, through the standard ETSI GS QKD 014 API. It presents the same interface as a hardware QKD system and needs no dedicated fiber or trusted relay. For ETSI key delivery, each site derives the key locally, so the key itself never crosses the link.</p>
+	<p>Qrypt Digital Quantum Key Distribution (DQKD) delivers quantum-secure symmetric keys between sites over ordinary IP connections, through the standard ETSI GS QKD 014 API. It presents the same ETSI GS QKD 014 interface as a hardware QKD system and needs no dedicated fiber or trusted relay. For ETSI key delivery, each site derives the key locally, so the key itself never crosses the link.</p>
 <hr>
 <h2 id="how-it-works">How it works</h2>
 <p>Each site runs a Key Management Entity (KME). Encryptors, VPN gateways and applications, known in ETSI 014 as Secure Application Entities (SAEs), request keys from the KME at their own site over mutual TLS.</p>
@@ -291,7 +291,7 @@
       </tr>
       <tr>
           <td>Authentication</td>
-          <td>Mutual TLS. Each SAE presents a certificate from the customer&rsquo;s own CA that carries its SAE ID, and is registered to its local KME</td>
+          <td>Mutual TLS. Each SAE presents a certificate from the customer&rsquo;s own CA that carries its SAE ID and the SAE role, and is registered to its local KME</td>
       </tr>
       <tr>
           <td>Key format</td>
@@ -299,10 +299,10 @@
       </tr>
   </tbody>
 </table>
-<p>Firewalls, encryptors and applications that consume keys from an ETSI GS QKD 014 KME can use DQKD once they hold an SAE certificate from the customer&rsquo;s CA.</p>
+<p>Firewalls, encryptors and applications that consume keys from an ETSI GS QKD 014 KME can use DQKD once they hold an SAE certificate from the customer&rsquo;s CA with their SAE ID and role.</p>
 <hr>
 <h2 id="deployment">Deployment</h2>
-<p>A deployment has a KME at each site, a control-plane KME that manages the cluster, and access to the BLAST servers that supply entropy, with HTTPS (TCP 443) routed between sites. KMEs run on a Qrypt Quantum Entropy Appliance or AI Appliance, or as virtual machines, and are licensed per KME.</p>
+<p>A deployment has a KME at each site, one of which also runs the control plane that manages the cluster, plus access to the BLAST servers that supply entropy. Sites need an HTTPS (TCP 443) route between their KMEs that does not depend on keys from DQKD itself. KMEs run on a Qrypt Quantum Entropy Appliance or AI Appliance, or as virtual machines, and are licensed per KME.</p>
 <p>DQKD runs alongside an existing hardware QKD network, or on its own to deliver quantum-secure keys without any QKD hardware.</p>
 <hr>
 <h2 id="get-started">Get started</h2>
@@ -483,19 +483,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="../js/clipboard.min.js?1796734023"></script>
-    <script src="../js/perfect-scrollbar.min.js?1796734023"></script>
-    <script src="../js/perfect-scrollbar.jquery.min.js?1796734023"></script>
-    <script src="../js/jquery.sticky.js?1796734023"></script>
-    <script src="../js/featherlight.min.js?1796734023"></script>
-    <script src="../js/highlight.pack.js?1796734023"></script>
+    <script src="../js/clipboard.min.js?1796930768"></script>
+    <script src="../js/perfect-scrollbar.min.js?1796930768"></script>
+    <script src="../js/perfect-scrollbar.jquery.min.js?1796930768"></script>
+    <script src="../js/jquery.sticky.js?1796930768"></script>
+    <script src="../js/featherlight.min.js?1796930768"></script>
+    <script src="../js/highlight.pack.js?1796930768"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="../js/modernizr.custom-3.6.0.js?1796734023"></script>
-    <script src="../js/learn.js?1796734023"></script>
-    <script src="../js/hugo-learn.js?1796734023"></script>
+    <script src="../js/modernizr.custom-3.6.0.js?1796930768"></script>
+    <script src="../js/learn.js?1796930768"></script>
+    <script src="../js/hugo-learn.js?1796930768"></script>
     
         
-            <script src="../mermaid/mermaid.js?1796734023"></script>
+            <script src="../mermaid/mermaid.js?1796930768"></script>
         
         <script>
             mermaid.initialize({ startOnLoad: true });
