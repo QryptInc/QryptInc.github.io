@@ -84,6 +84,13 @@
 	"content": "How should an API key or access token be stored?\nAn API key or access token is how an account is charged for entropy, so it should be treated as secret information, the same as a password. Keep it in an environment variable or a secrets manager and out of source control.\nWhat if an API key or access token is lost?\nFor security, Qrypt does not display keys or tokens again after they are issued. Contact Qrypt support at support@qrypt.com for a replacement.\nWhat happens when an access token expires?\nEntropy requests made with an expired token return an error. A new token is needed for future requests.\nWhat happens when the monthly entropy quota is reached?\nEntropy requests return an error. Contact Qrypt support at support@qrypt.com.\nHow can the monthly entropy quota be increased?\nContact Qrypt support at support@qrypt.com.\nWhen does the entropy quota reset?\nThe quota resets monthly, on the day of the month the account was opened.\nHow is quantum entropy different from rand, urand, grand and other pseudorandom number generators?\nPseudorandom number generators produce sequences from a deterministic algorithm and a seed. Certain quantum behaviors are completely random and unpredictable according to the laws of physics. Qrypt measures these behaviors with a homodyne laser interferometer to generate truly random data.\nHow can a Qrypt account be deleted?\nOnline account cancellation is not currently supported. Contact Qrypt support at support@qrypt.com to delete an account.\n"
 },
 {
+	"uri": "https://QryptInc.github.io/support/",
+	"title": "Help &amp; Support",
+	"tags": [],
+	"description": "",
+	"content": "Questions about Qrypt products, API keys or these docs go to the Qrypt support team at support@qrypt.com.\nIncluding the product name and a short description of the issue helps the team respond quickly.\nFor sales questions or a demo, contact Qrypt.\n"
+},
+{
 	"uri": "https://QryptInc.github.io/categories/",
 	"title": "Categories",
 	"tags": [],
