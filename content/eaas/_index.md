@@ -1,192 +1,171 @@
 +++
-menuTitle = "Quantum Entropy"
-title = "Quantum Entropy"
+menuTitle = "Entropy as a Service (EaaS)"
+title = "Entropy as a Service (EaaS)"
 date = 2021-10-07T11:14:08-04:00
-weight = 1
+weight = 2
 disableToc = "true"
 +++
 
-## Using Qrypt's Quantum Entropy Service
+Qrypt Entropy as a Service (EaaS) delivers quantum randomness on demand, at scale, from Qrypt's cloud. The entropy comes from Qrypt quantum random number generators built on technology from Oak Ridge and Los Alamos national laboratories, including the Atlas QRNG, which is NIST SP 800-90B ESV validated (certificate E246). A single HTTPS call returns entropy ready to seed keys, nonces, DRBGs, HSMs or a host entropy pool, with no appliance required.
 
-Qrypt’s Entropy as a Service is a RESTful web service that allows you to generate random data (henceforth referred to as entropy or random) that is truly random—based on quantum-mechanical phenomena.
+### Get a free account
 
-This service requires an access token. Please {{< externalLink link="https://www.qrypt.com/contact/" text="contact us" >}} to obtain one.
+The free tier is the fastest way to start. [Create a free account](https://portal.qrypt.com/) in the Qrypt Portal to get an API key, with no credit card required.
 
-### Related Tools and Services
+### Related tools
 
-1. [RNG Tools]({{< ref "/eaas/rngd" >}}): Integrating Qrypt's Quantum Entropy service as a random source for system devices.
-2. [Qseed]({{< ref "/eaas/pkcs11" >}}): Integrating Qrypt's Quantum Entropy service as a random source for PKCS#11 HSMs.
+1. [RNG Tools]({{< ref "/eaas/rngd" >}}) injects Qrypt quantum entropy into system devices such as `/dev/random`.
+2. [Qseed]({{< ref "/eaas/pkcs11" >}}) injects Qrypt quantum entropy into PKCS#11 HSMs as seed random.
 
----
-
-## Submit a request for entropy
-
-To get entropy from the service, you must submit an HTTP request to the REST API service, providing your access token and specifying the number of 1,024-byte blocks of entropy you would like to receive. You must also specify an access token—which identifies the user account requesting the data—in an HTTP “authorization” header. The data is returned in a JSON-encoded structure containing an array of base64-encoded strings, each of which decodes to a 1,024-byte block of entropy, as well as an integer specifying the number of strings in the array.
-
-{{% notice note %}}
-To ensure the privacy of your access token and the entropy data, all calls are made using an encrypted HTTPS connection.
-{{% /notice %}}
-
-Follow these steps in your preferred tool or language of choice to request entropy (see subsequent sections Request and Response for details):
-
-1. Specify your access token and the desired number of kibibytes (1,024 bytes) of entropy in a web request. Use the following URL: {{< externalLink link="https://api-eus.qrypt.com/api/v1/quantum-entropy?size={kib_entropy}" text="https://api-eus.qrypt.com/api/v1/quantum-entropy?size={kib_entropy}" >}}.
-2. Replace {**kib_entropy**} in the aforementioned URL with an integer indicating the number of kibibytes of entropy to return.
-3. Include an HTTP **“Accept”** header field with a value of **“application/json”**</span>.
-4. Include an HTTP **“Authorization”** header with a value of **“Bearer {access_token}”**, where {**access_token**} is the access token obtained from the Qrypt portal (contact us to get one).
-5. Submit the HTTP request using the HTTP GET method.
-6. If the HTTP request is successful, the JSON-formatted response will contain a structure containing two fields named **“random”** and **“size”**. The **“random”** field contains an array of base64-encoded strings (each of which—when decoded—contains 1,024 bytes of entropy). The **“size”** field contains the number of elements in the **“random”** field.
-
-The following sections provide more detailed explanations of the request and response.
+RNG Tools and Qseed connect to Qrypt's earlier entropy service with a separate access token, not the API key described on this page.
 
 ---
 
-## Request
+## Endpoint
 
-The web service consists of one REST API call, which returns the entropy. The following table describes the properties of a valid REST API call.
+| Item | Value |
+| --- | --- |
+| Method | `POST` |
+| URL | `https://eaas-aws.qrypt.com/api/v1/entropy` |
+| Auth header | `X-API-Key` |
+| Content type | `application/json` |
+| Transport | HTTPS, TLS 1.2 or 1.3 |
 
-{{< requests >}}
+An API key carries the same weight as a password. Keep it in an environment variable or a secrets manager and keep it out of source control.
 
-Qrypt’s Quantum Entropy service is hosted in several locations worldwide. This allows you to access a server that is closer to the client for better reliability and response time. The following table (Table 2) indicates which subdomain to use in your URL to access the server located in the specified region.
+---
 
-{{< locations >}}
+## Request body
+
+```json
+{
+  "block_size": 32,
+  "block_count": 5
+}
+```
+
+| Field | Type | Range | Meaning |
+| --- | --- | --- | --- |
+| `block_size` | integer | 1 to 1024 | Bytes per block |
+| `block_count` | integer | 1 to 512 | Number of blocks returned. Defaults to 1 |
+
+The example above returns five 32 byte (256 bit) blocks, enough to seed five AES-256 keys. Setting `block_size` to 1024 makes `block_count` the number of KiB requested, up to 512 KiB per call.
+
+### Common block sizes
+
+| Use | `block_size` | Bits per block |
+| --- | --- | --- |
+| AES-128 seed | 16 | 128 |
+| AES-256 seed or CSPRNG seeding | 32 | 256 |
+| 512 bit seed | 64 | 512 |
+| Bulk entropy | 1024 | 8192 |
 
 ---
 
 ## Response
 
-The response from the HTTP request will contain a numeric status code indicating whether or not the request succeeded and, if not, why. If successful, it will also return the entropy.
+A successful call returns `200` with a JSON body. Each element of the `entropy` array is one block, base64 encoded (RFC 4648).
 
-{{< responses >}}
-
-If a success status code of 200 was returned, the response contains a JSON-encoded structure containing an array size (which should match the kib_entropy value specified in the request) and an array of base64-encoded strings which, when decoded, contains 1,024 bytes of entropy.
-
-{{< jsonFields >}}
-
-The following illustrates an example of JSON output as returned by a request for two 1,024-byte blocks of entropy:
-
-```
-"random": [
-  "<base64 encoding of 1,024 bytes of entropy>",
-  "<base64 encoding of 1,024 bytes of entropy>"
+```json
+{
+  "entropy": [
+    "q8Zt3v...base64...",
+    "Hk29Lw...base64..."
   ],
-"size": 2
+  "extensions": []
+}
 ```
+
+Each element decodes to `block_size` raw bytes.
 
 ---
 
 ## Examples
 
-The following examples demonstrate how to submit a request and display the returned entropy.
-In the following examples, _{subdomain}_ should be replaced with the subdomain for a server in the geographic location you would like to use (see Table 2), _{kib_entropy}_ should be replaced with an integer between 1 and 512, and _{qrypt_access_token}_ should be replaced with an access token.
+### curl
 
-## Curl
-
-The following shows an example of how to submit a request for _{kib_entropy}_ kibibytes of entropy using the _{qrypt_access_token}_ via the _curl_ command-line command. This command can be executed at a Windows or Unix command prompt.
-
-```
-curl https://{subdomain}.qrypt.com/api/v1/quantum-entropy?size={kib_entropy} -H "Authorization: Bearer {qrypt_access_token}"
-```
-
-## PowerShell
-
-The following shows an example of how to submit a request for _{kib_entropy}_ kibibytes of data using the _{qrypt_access_token}_ in PowerShell.
-
-Specify entropy token, requested size of entropy, and subdomain
-
-```
-[string] $accesstoken = '{qrypt_access_token}'
+```bash
+curl --location 'https://eaas-aws.qrypt.com/api/v1/entropy' \
+--header 'Content-Type: application/json' \
+--header 'X-API-Key: YOUR_API_KEY' \
+--data '{
+    "block_size": 32,
+    "block_count": 5
+}'
 ```
 
-```
-[int] $kibData = {kib_entropy}
-```
+Replace `YOUR_API_KEY` with the key from the Qrypt Portal.
 
-```
-[string] $sub = '{subdomain}'
-```
+### Polling loop (bash)
 
-Define the request URL
+Fetches a batch every 30 seconds and prints a timestamp between calls.
 
-```
-[string] $url = "https://$sub.qrypt.com/api/v1/quantum-entropy?size=$kibData"
-```
+```bash
+#!/bin/bash
+: "${QRYPT_API_KEY:?Set QRYPT_API_KEY first}"
 
-Define and submit the request
-
-```
-$response =  Invoke-RestMethod -Method Get -Uri $url -UseBasicParsing `-Headers @{ authorization = "Bearer $accesstoken" } ` -ContentType 'application/json'
-```
-
-Display the entropy bytes
-
-```
-response.random | foreach { [Convert]::FromBase64String($_) }
+while true; do
+  curl -s --location 'https://eaas-aws.qrypt.com/api/v1/entropy' \
+    --header 'Content-Type: application/json' \
+    --header "X-API-Key: ${QRYPT_API_KEY}" \
+    --data '{"block_size": 1024, "block_count": 10}'
+  echo ""
+  echo "----- $(date) -----"
+  sleep 30
+done
 ```
 
-## Python
-
-The following shows an example of how to submit a request for _{kib_entropy}_ kibibytes of data using the _{qrypt_access_token}_ in Python.
-
-{{% notice note %}}
-You may need to install the “requests” module before executing this example. For example, use the following command:
-
-```
-python -m pip install requests
-```
-
-{{% /notice %}}
+### Python
 
 ```python
-import requests
 import base64
+import os
+import requests
 
-# Specify entropy token, requeststed size of entropy, and subdomain
-accesstoken = '{qrypt_access_token}'
-kibData = {kib_entropy}
-sub = '{subdomain}'
+URL = "https://eaas-aws.qrypt.com/api/v1/entropy"
 
-# Define the request URL
-url = f'https://{sub}.qrypt.com/api/v1/quantum-entropy'
+resp = requests.post(
+    URL,
+    headers={
+        "Content-Type": "application/json",
+        "X-API-Key": os.environ["QRYPT_API_KEY"],
+    },
+    json={"block_size": 32, "block_count": 5},
+    timeout=30,
+)
+resp.raise_for_status()
 
-# Define and submit the request
-headers = { 'Authorization': f'Bearer {accesstoken}' }
-params = { 'size': kibData }
-response = requests.get( url, headers=headers, params=params)
-
-# Display the entropy bytes
-for s in response.json()['random']:
-    for b in base64.decodebytes( s.encode('ascii') ):
-        print( f'{b}')
+seeds = [base64.b64decode(b) for b in resp.json()["entropy"]]
+print(f"Received {len(seeds)} seeds of {len(seeds[0])} bytes each")
 ```
 
-## JavaScript
+---
 
-The following shows an example of how to submit a request for _{kib_entropy}_ kibibytes of data using the _{qrypt_access_token}_ in JavaScript.
+## Status codes
 
-```
-"use strict";
+| Code | Meaning | Action |
+| --- | --- | --- |
+| 200 | Entropy returned | Decode and use |
+| 400 | Malformed body or out of range values | Check `block_size` and `block_count` |
+| 403 | API key missing, invalid, revoked or not yet active | Check the `X-API-Key` header and the key status. A new key can take up to 90 seconds to activate |
+| 429 | Rate limit or quota reached | Back off and retry, or wait for the quota to reset |
+| 503 | Entropy supply temporarily unavailable | Retry after a short delay |
+| 5xx | Server error | Retry with backoff, then contact Qrypt support |
 
-// Specify entropy token, requested size of entropy, and subdomain
-let accessToken = "{qrypt_access_token}";
-let kibData = { kib_entropy };
-let sub = "{subdomain}";
+---
 
-// Define the request URL
-let url = `https://${sub}.qrypt.com/api/v1/quantum-entropy?size=${kibData}`;
+## Limits
 
-// Submit the request and process the response
-fetch(url, {
-  method: "GET",
-  headers: {
-    Accept: "application/json",
-    Authorization: "Bearer " + accessToken,
-  },
-})
-  .then((response) => response.json())
-  .then(function (json) {
-    // Display the entropy bytes
-    json.random.forEach((b64) =>
-      [...atob(b64)].forEach((c) => console.log(c.charCodeAt(0)))
-    );
-  });
-```
+Rate limits and quotas depend on the plan, and the Usage page in the Qrypt Portal shows the limits for each key. Each call returns at most 512 blocks.
+
+---
+
+## Best practice
+
+**Fetch in batches.** One large request beats many small ones. Pull a batch sized for a working period, draw keys from it locally, then refill.
+
+**Back off on 429 and 503.** Use exponential backoff with jitter rather than tight retry loops.
+
+**Keep keys out of code.** Read the key from the environment or a secrets manager, and rotate keys on a schedule.
+
+**Hold entropy in memory only.** Raw entropy does not belong in logs or on disk.

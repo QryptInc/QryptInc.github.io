@@ -5,11 +5,11 @@ weight = 40
 
 This page covers the [Qseed](https://github.com/QryptInc/qseed) application architecture that downloads quantum entropy from Qrypt's entropy service and injects it into a PKCS#11 compliant HSM (Hardware Security Modules) as seed random.
 
-This service requires an access token. Please {{< externalLink link="https://www.qrypt.com/contact/" text="contact us" >}} to obtain one.
+This integration requires an access token. To request one, {{< externalLink link="https://www.qrypt.com/contact/" text="contact Qrypt" >}}.
 
 ## Technology Value
 
-Many of the available HSMs use non-quantum entropy sources. Fortunately, the PKCS#11 Cryptoki interface provides a C_SeedRandom function to inject entropy into a PKCS#11 compliant HSM. Developers can inject Qrypt's quantum entropy into a HSM using the C_SeedRandom function. As a result, HSM keys can be pseudorandomly generated from quantum entropy.
+Many HSMs rely on non-quantum entropy sources. The PKCS#11 C_SeedRandom function lets Qseed add Qrypt quantum entropy to HSMs that support it, so the keys they generate are seeded from quantum entropy. C_SeedRandom is optional in PKCS#11, so check the HSM vendor's documentation for support.
 
 ## Overview
 
@@ -24,25 +24,21 @@ There are four components to the architecture diagram above.
 
 ## Installing Qseed Application
 
-The Qseed application and steps to install it can be found [here](https://github.com/QryptInc/qseed).
+The Qseed application and steps to install it are in the [Qseed GitHub repo](https://github.com/QryptInc/qseed).
 
 ## Qseed FAQs
 
-**How do I inject entropy into multiple HSM partitions?**
+**How can entropy be injected into multiple HSM partitions?**
 
-The Qseed application can only inject entropy into a single partition. In order to seed multiple partitions, you will need to start multiple instances of the Qseed application.
+The Qseed application can only inject entropy into a single partition. To seed multiple partitions, start multiple instances of the Qseed application.
 
 **What is the recommended amount of entropy to inject into the HSM?**
 
 The Qseed application injects 48 bytes by default. This is recommended for Thales Network Luna 7 HSMs.
 
-**Why is more entropy downloaded than injected?**
+**How does Qseed authenticate with the HSM partition using the Security Officer (SO) PIN?**
 
-Qrypt's entropy service supports entropy download at the granularity of KiBs. Extra downloaded entropy is discarded by the Qseed application.
-
-**How do I authenticate with the HSM partition using the Security Officer (SO) PIN?**
-
-The Qseed application only support Crypto User PINs. You will need to create a Crypto User PIN for the Qseed application.
+The Qseed application only supports Crypto User PINs. Create a Crypto User PIN for the Qseed application.
 
 ## References
 

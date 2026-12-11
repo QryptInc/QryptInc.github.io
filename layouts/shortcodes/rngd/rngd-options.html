@@ -8,19 +8,23 @@
 		<td>Run 'rngd' as a foreground process. If omitted, 'rngd' will run as a background daemon.</td>
 	</tr>
 	<tr>
-		<td width="134">-o &lt;path&gt;</path></td>
+		<td width="134">-o &lt;path&gt;</td>
 		<td>Device or file for the random number output. Defaults to '/dev/random'.</td>
 	</tr>
 	<tr>
-		<td width="134">-x &lt;source&gt;</path></td>
+		<td width="134">-x &lt;source&gt;</td>
 		<td>Disables the specified source. For example, '-x hwrng'.</td>
 	</tr>
 	<tr>
-		<td width="134">-n &lt;source&gt;</path></td>
+		<td width="134">-n &lt;source&gt;</td>
 		<td>Enables the specified source. For example, '-n qrypt'.</td>
 	</tr>
 	<tr>
 		<td width="134">-O &lt;source&gt;:&lt;key&gt;:&lt;value&gt;</td>
-		<td>Sets a source specific configuration option. For example, '-O qrypt:tokenfile:/etc/rngd/qrypt.token'.</td>
+		<td>Sets a source specific configuration option. For example, '-O qrypt:tokenfile:/path/to/qrypt.token' to read the token from a path other than the default '/etc/qrypt.token'.</td>
+	</tr>
+	<tr>
+		<td width="134">-O qrypt:delay:&lt;seconds&gt;</td>
+		<td>Sets the longest wait, in seconds, between retries after an error from the Qrypt source. The wait doubles after each consecutive failure up to this limit. Defaults to 28800 (8 hours).</td>
 	</tr>
 </table>

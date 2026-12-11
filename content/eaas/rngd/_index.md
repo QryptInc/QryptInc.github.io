@@ -8,11 +8,11 @@ disableToc = "true"
 
 ## Using Qrypt's Quantum Entropy in RNG Tools
 
-_rng-tools_ is a utility that allows you to inject entropy from hardware sources, prngs, and http streams into system devices. Qrypt's Quantum Entropy service is a random source option in _rng-tools_, allowing you to inject quantum entropy into system devices such as '/dev/random', '/dev/urandom', and user-defined nodes or files.
+_rng-tools_ is a utility that injects entropy from hardware sources, prngs, and http streams into system devices. Qrypt's Quantum Entropy service is a random source option in _rng-tools_, so quantum entropy can be injected into system devices such as '/dev/random', '/dev/urandom', and user-defined nodes or files.
 
-This service requires an access token. Please {{< externalLink link="https://www.qrypt.com/contact/" text="contact us" >}} to obtain one.
+This integration requires an access token. To request one, {{< externalLink link="https://www.qrypt.com/contact/" text="contact Qrypt" >}}.
 
-More information about _rng-tools_ can be found on the {{< externalLink link="https://github.com/nhorman/rng-tools" text="rng-tools Github" >}} and the {{< externalLink link="https://wiki.archlinux.org/title/Rng-tools" text="rng-tools wiki page" >}}.
+More information about _rng-tools_ can be found on the {{< externalLink link="https://github.com/nhorman/rng-tools" text="rng-tools GitHub" >}} and the {{< externalLink link="https://wiki.archlinux.org/title/Rng-tools" text="rng-tools wiki page" >}}.
 
 ---
 
@@ -30,11 +30,14 @@ Install _rng-tools_ dependencies. Additional packages may be required, depending
 
 ```bash
 sudo apt install \
+    autoconf \
+    automake \
+    pkg-config \
     make \
     libtool \
     libxml2-dev \
     libssl-dev \
-    libcurl3-dev \
+    libcurl4-openssl-dev \
     libp11-dev \
     librtlsdr-dev \
     libusb-1.0-0-dev \
@@ -59,14 +62,14 @@ which rngd
 
 ## Command Line Usage
 
-The resulting 'rngd' executable can run directly to start either a daemon or a foreground process. By default, 'rngd' will run as a background daemon and attempt to use the 'hwrng', 'errand', 'pkcs11', and 'rtlsdr' random sources.
+The resulting 'rngd' executable can run directly to start either a daemon or a foreground process. By default, 'rngd' will run as a background daemon and attempt to use the 'hwrng', 'rdrand', 'pkcs11', and 'rtlsdr' random sources.
 
-To run 'rngd' using exclusively Qrypt's Quantum Entropy, run the following command. This will run 'rngd' as a foreground process with the Qrypt source enabled and all other entropy sources disabled. 'rngd' will send its random to the /dev/random device.
+To run 'rngd' using exclusively Qrypt's Quantum Entropy, save the Qrypt access token to `/etc/qrypt.token`, readable only by root (`sudo chmod 600 /etc/qrypt.token`), then run the following command. This will run 'rngd' as a foreground process with the Qrypt source enabled and all other entropy sources disabled. 'rngd' will send its random to the /dev/random device.
 
-Note that 'sudo' is needed in the command because 'rngd' accesses the root folder.
+Note that 'sudo' is needed because adding entropy to the kernel pool requires root privileges.
 
 ```
-sudo rngd -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -n qrypt -O qrypt:tokenfile:<qrypt token path>
+sudo rngd -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -x jitter -x rndr -x darn -n qrypt
 ```
 
 Command line options:
@@ -76,9 +79,9 @@ Command line options:
 
 _rng-tools_ comes with a 'rngd.service' file for setting up a systemd service. To configure rngd to automatically start the Qrypt source on boot, follow these steps:
 
-Save your Qrypt api token to a system-accessible directory, such as '/etc/rngd/qrypt.token'. Then, edit 'rngd.service' to add Qrypt arguments and options.
+Save the Qrypt access token to `/etc/qrypt.token`, readable only by root (`sudo chmod 600 /etc/qrypt.token`). Then, edit 'rngd.service' to add the Qrypt arguments.
 
-Note that 'sudo' is needed in the subsequent commands because 'rngd' accesses the root folder.
+Note that 'sudo' is needed in the following commands because they change system services and the token file is readable only by root.
 
 ```
 [Unit]
@@ -88,8 +91,7 @@ ConditionVirtualization=!container
 # The '-f' option is required for the systemd service 'rngd' to work with Type=simple
 [Service]
 Type=simple
-ExecStart=<rngd install path> -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -n qrypt -O qrypt:tokenfile:<qrypt token path>
-SuccessExitStatus=66
+ExecStart=<rngd install path> -f -x hwrng -x rdrand -x pkcs11 -x rtlsdr -x jitter -x rndr -x darn -n qrypt
 
 [Install]
 WantedBy=multi-user.target

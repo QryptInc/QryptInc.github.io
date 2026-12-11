@@ -1,5 +1,6 @@
 +++
 title = "Home"
+aliases = ["/sdk/", "/sdk/overview/", "/sdk/quickstarts/", "/sdk/quickstarts/cpp/", "/sdk/api/", "/sdk/api/cpp/", "/sdk/changelogs/", "/concepts/", "/concepts/otp/", "/concepts/entropy-projection/", "/concepts/key-generation-architecture/"]
 date = 2021-10-07T14:05:15-04:00
 weight = 5
 disableToc = "true"
@@ -8,21 +9,24 @@ chapter = false
 
 # Qrypt Documentation
 
-Our documentation is written by developers for developers. The goal is to make it as easy as possible for developers to use Qrypt to secure applications and infrastructure.
+Qrypt delivers quantum entropy and quantum-safe key generation to endpoints across the cloud, the data center and the edge.
 
-We believe that documentation benefits from sharing and collaborative improvement. Qrypt documentation is available on Github pages and we invite anybody to make changes or to create issues when there is content that needs to be improved.
+The documentation is hosted on GitHub Pages, and anyone is welcome to suggest changes or open an issue in the [GitHub repo](https://github.com/QryptInc/QryptInc.github.io).
 
-## Integrating with Qrypt
+## Products
 
-Below is a list of the products that Qrypt offers with links to their supporting documentation.
+### [Quantum Entropy Appliance (QEA)](qea/)
 
-### [Quantum Entropy Appliance (on-prem)](eaas/appliance/)
-Qrypt's on-prem quantum entropy appliance is a server that is intentended for on-prem deployments. It exposes a REST API that clients can call to retrieve quantum entropy from the QRNG card installed on the server.
+A rack-mount appliance that brings Qrypt quantum entropy inside the organization's own data center, with no external network access required.
 
-### [Quantum Entropy as a Service](/eaas/)
+### [Entropy as a Service (EaaS)](eaas/)
 
-Qrypt's Quantum Entropy service measures quantum effects and converts those measurements into pure random numbers. The service leverages multiple Quantum Random Number Generators (QRNGs) developed in collaboration with national and international research labs to ensure the highest quality random.
+Quantum randomness on demand from Qrypt's cloud over a single HTTPS call, with a free tier to start.
 
-### [Key Generation](sdk/)
+### [AI Appliance with NVIDIA BlueField-3](nvidia/)
 
-Qrypt SDK includes client library SDKs, cloud-based REST services, command line clients and guidance to help integrate post-quantum security into your applications and services. You can add security features to your applications without being an expert in post-quantum cryptography.
+IPsec on NVIDIA BlueField-3 DPUs, with Qrypt's BLAST key exchange added to IKEv2 alongside the ECDH and ML-KEM exchanges in strongSwan.
+
+### [Digital Quantum Key Distribution (DQKD)](dqkd/)
+
+Quantum-secure keys delivered between sites through the standard ETSI GS QKD 014 API, for firewalls and encryptors that already consume keys from a QKD system. It needs no dedicated fiber or trusted relay.
